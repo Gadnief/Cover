@@ -208,7 +208,7 @@ const warm=()=>{inside().slice(0,4).forEach(ready)};
 /* Original nur bei starkem Zoom laden und beim Ablegen wieder freigeben: spart Speicher, läuft flüssiger */
 const crisp=async o=>{
   if(!o.up||o.s<fit(o)*1.6||!o.full||o.kind==='heft'||o.kind==='record'||o.sharp)return;o.sharp=1;
-  const p=new Image();p.src=o.full;try{await p.decode();if(o.up&&o.img){o.low=o.img.src;o.img.src=o.full}else o.sharp=0}catch{}
+  const p=new Image();p.src=o.full;try{await p.decode();if(o.up&&o.img){o.low=o.mid||o.img.src;o.img.src=o.full}else o.sharp=0}catch{}
 };
 const free=o=>{o.in=false;o.pull=0;o.el.style.visibility='';ready(o);if(o.kind==='record')o.el.classList.add('playing');front(o);warm();label()};
 const stow=o=>{if(o.up)o.up=null;o.in=true;o.out=false;o.to=null;o.pk=.6;o.pull=0;o.vx=o.vy=o.vr=0;o.el.classList.remove('flipped','playing');items=[...items.filter(x=>x!==o)];items.splice(items.indexOf(sleeve)+1,0,o);tuck();label();kick()};
@@ -235,6 +235,8 @@ const lift=(o,keep)=>{
   items.filter(i=>i.up&&i!==o).forEach(i=>lay(i,true));
   o.up=was;o.out=true;o.z=90001;o.el.style.zIndex=90001;o.el.classList.add('held');
   settle(o,!keep);crisp(o);mode();
+  const pg=o.pg,mid=o.pages?o.pages[pg].big:o.mid;
+  if(mid&&o.img&&!o.low&&o.img.src!==mid){const i=new Image();i.src=mid;i.decode().then(()=>{if(!o.low&&o.pg===pg)o.img.src=mid}).catch(()=>{})}
 };
 const lay=(o,quiet)=>{
   if(!o.up)return;const m=40;o.to={x:Math.max(m,Math.min(W-m,o.up.x)),y:Math.max(70,Math.min(H-130,o.up.y)),r:o.up.r,s:1};o.up=null;o.el.classList.remove('held','flipped');front(o);
@@ -254,11 +256,12 @@ const tapOn=(o,x)=>{
   o.el.classList.toggle('flipped');done('flip');
 };
 const spill=()=>{
+  if(sleeve)sleeve.shook=true;
   const all=inside().slice(0,12);if(!all.length)return;done('shake');done('pull');
   all.reverse().forEach((o,i)=>setTimeout(()=>{if(!items.includes(o)||!o.in)return;free(o);o.out=true;
     o.to={x:rnd(W*.16,W*.84),y:rnd(H*.17,H*.8),r:rnd(-32,32),s:1};kick()},calm?0:i*55));
 };
-const tidy=()=>{down();for(const o of items.filter(o=>!o.in&&o!==sleeve).sort((a,b)=>b.n-a.n))stow(o);
+const tidy=()=>{down();sleeve.shook=false;for(const o of items.filter(o=>!o.in&&o!==sleeve).sort((a,b)=>b.n-a.n))stow(o);
   sleeve.el.classList.remove('flipped');sleeve.to={x:W*.45,y:H*.46,r:rnd(-3,3),s:1};front(sleeve);warm();kick()};
 
 /* ---------- Finger ---------- */
@@ -342,7 +345,8 @@ for(const ev of['gesturestart','gesturechange','contextmenu'])document.addEventL
 /* ---------- Kleine Tipps, jeder nur bis er einmal geklappt hat ---------- */
 const TIPS=[['pull','Zieh rechts etwas aus der Hülle'],['take','Tipp etwas an, um es groß zu sehen'],['shake','Schüttel die Hülle kräftig']];
 const known=new Set(load('tipps2',[]));let tipH=0;
-const tip=()=>{if(!sleeve)return;if(items.some(o=>o.up)){$('hint').textContent=known.has('flip')||autoH?'':'Antippen dreht um, zwei Finger zoomen';return}
+let loading=false;
+const tip=()=>{if(!sleeve)return;if(loading){$('hint').textContent='Der Rest kommt gleich …';return}if(items.some(o=>o.up)){$('hint').textContent=known.has('flip')||autoH?'':'Antippen dreht um, zwei Finger zoomen';return}
   const t=TIPS.find(([k])=>!known.has(k));$('hint').textContent=t&&items.length>2?t[1]:''};
 const done=k=>{if(known.has(k))return;known.add(k);save('tipps2',[...known]);$('hint').textContent='';clearTimeout(tipH);tipH=setTimeout(tip,1600)};
 
@@ -352,25 +356,32 @@ const FORMAT=r=>[...new Set((r.media||[]).map(m=>m.format).filter(Boolean))].joi
 let at=0,et=0,cur=null,hits=[];
 const clear=()=>{auto(false);items.forEach(o=>o.el.remove());items=[];sleeve=act=g=null;pts.clear();top=1000;$('dim').classList.remove('on');$('hand').hidden=true};
 const note=(o,head,...small)=>o.b.replaceChildren(h('div',{className:'face note',style:'box-shadow:none'},head,...small.filter(Boolean).map(t=>h('small',{textContent:t}))));
-const setTable=(a,imgs,cd)=>{
-  clear();
+const setTable=(a,imgs,cd,keep)=>{
+  /* keep: Artwork kommt nach. Nichts neu aufbauen, nur dazustecken */
+  keep=keep&&sleeve&&items.find(o=>o.kind==='record');if(!keep)clear();
   const url=x=>x.big,take=k=>{const i=imgs.findIndex(x=>x.k===k);return i<0?null:imgs.splice(i,1)[0]};
   const f=take('Front'),b=take('Back');
-  sleeve=make('sleeve',{w:S,h:S,name:'Cover',full:f?.full,ok:true,n:-1,y:-S,x:W*.45,r:-14});
-  sleeve.img=pic(f?url(f):cover(a.id,500),'Cover: '+a.title);sleeve.a.append(sleeve.img);sleeve.fit=1;
-  if(b)sleeve.b.append(pic(url(b),'Rückseite'));else note(sleeve,a.title,a.artist);
-  top=2000;front(sleeve);sleeve.to={x:W*.45,y:H*.46,r:rnd(-4,3),s:1};
-  const list=[sleeve];
-  const m=take('Medium'),rec=make('record'+(cd?' cd':''),{w:S*.95,h:S*.95,name:'Platte',ok:true});rec.kind='record';
+  if(keep){if(f){const i=new Image(),o=sleeve;i.onload=()=>{if(!o.low)o.img.src=i.src};i.src=url(f);o.full=f.full}}
+  else{
+    sleeve=make('sleeve',{w:S,h:S,name:'Cover',full:f?.full,ok:true,n:-1,y:-S,x:W*.45,r:-14});
+    sleeve.img=pic(f?url(f):cover(a.id,500),'Cover: '+a.title);sleeve.a.append(sleeve.img);sleeve.fit=1;
+    top=2000;front(sleeve);sleeve.to={x:W*.45,y:H*.46,r:rnd(-4,3),s:1};
+  }
+  if(b)sleeve.b.replaceChildren(pic(url(b),'Rückseite'));else if(!keep)note(sleeve,a.title,a.artist);
+  const m=take('Medium'),rec=keep||make('record',{w:S*.95,h:S*.95,name:'Platte',ok:true});
   const face=im=>{const l=h('div',{className:'lab'});l.append(im?pic(url(im)):h('span',{textContent:a.title}));return[h('div',{className:'disc'},l),h('div',{className:'shine'})]};
-  rec.a.append(...face(m));rec.b.append(...face(m));list.push(rec);
+  rec.el.classList.toggle('cd',!!cd);if(!keep||m||cd){rec.a.replaceChildren(...face(m));rec.b.replaceChildren(...face(m))}
+  const list=keep?[]:[sleeve,rec];
   const book=imgs.filter(x=>x.k==='Booklet'),rest=imgs.filter(x=>x.k!=='Booklet');
-  if(book.length){const o=make('heft',{max:.86,name:'Booklet',pages:book,pg:0,src:url(book[0]),full:book[0].full});o.no=h('span',{className:'page',textContent:`1/${book.length}`});if(book.length>1)o.a.append(o.no);note(o,'Booklet');list.push(o)}
+  if(book.length){const o=make('heft',{max:.86,name:'Booklet',pages:book,pg:0,src:book[0].small,full:book[0].full});o.no=h('span',{className:'page',textContent:`1/${book.length}`});if(book.length>1)o.a.append(o.no);note(o,'Booklet');list.push(o)}
   for(const x of rest)list.push(paper(x));
-  list.forEach((o,i)=>{o.n=i;if(i)o.in=true;o.el.style.visibility=i>3?'hidden':''});
-  items=list;tuck();warm();label();mode();$('hint').textContent='';kick();
+  const n0=keep?items.length:0;
+  list.forEach((o,i)=>{o.n=n0+i;if(o!==sleeve)o.in=true;o.el.style.visibility='hidden'});sleeve.el.style.visibility='';
+  items=keep?[...items,...list]:list;tuck();warm();label();mode();kick();
+  /* schon geschüttelt? Dann fällt der Rest gleich hinterher */
+  if(keep&&sleeve.shook&&list.length)setTimeout(()=>{if(items.includes(list[0]))spill()},250);
 };
-const paper=(x,kind='paper')=>{const o=make(kind,{max:kind==='photo'?.68:x.k==='Poster'?1:.9,name:x.name,src:x.big,full:x.full});note(o,x.name,x.comment,x.lic);return o};
+const paper=(x,kind='paper')=>{const o=make(kind,{max:kind==='photo'?.68:x.k==='Poster'?1:.9,name:x.name,src:x.small||x.big,mid:x.big,full:x.full});note(o,x.name,x.comment,x.lic);return o};
 
 const put=async a=>{
   const t=++at;cur=a;et++;
@@ -382,28 +393,28 @@ const put=async a=>{
   const o=hits.filter(x=>x.id!==a.id);$('otherbox').hidden=!o.length;
   $('others').replaceChildren(...o.map(x=>h('button',{onclick(){$('dlg').close();put(x)}},h('i',{},pic(cover(x.id,250))),[x.title,x.artist,x.year].filter(Boolean).join(', '))));
   save('regal',[a,...load('regal',[]).filter(x=>x.id!==a.id)].slice(0,60));
-  setTable(a,[],false);wake(true);
+  loading=true;setTable(a,[],false);wake(true);
   try{
     const d=await mb(`release?release-group=${a.id}&inc=media+labels&limit=100`);if(t!==at)return;
     const n=r=>r['cover-art-archive']?.count||0,rels=(d.releases||[]).filter(n).sort((x,y)=>n(y)-n(x));
-    if(!rels.length){$('hint').textContent='Zu dieser Platte gibt es im Archiv leider keine Bilder';return}
+    if(!rels.length){loading=false;$('hint').textContent='Zu dieser Platte gibt es im Archiv leider keine Bilder';return}
     $('edbox').hidden=rels.length<2;
     $('eds').replaceChildren(...rels.slice(0,40).map(r=>{const i=h('i');if(r['cover-art-archive'].front){const im=pic(cover(r.id,250,'release'));im.loading='lazy';i.append(im)}
       return h('button',{id:'e'+r.id,onclick(){$('dlg').close();edition(r,a,t)}},i,[FORMAT(r),r.country,(r.date||'').slice(0,4),r['label-info']?.[0]?.label?.name].filter(Boolean).join(', ')+` (${n(r)} ${n(r)===1?'Bild':'Bilder'})`)}));
-    await edition(rels[0],a,t);
-  }catch{if(t===at)$('hint').textContent='Das Archiv antwortet nicht. Leg die Platte gleich noch einmal auf.'}
+    await edition(rels[0],a,t,true);
+  }catch{if(t===at){loading=false;$('hint').textContent='Das Archiv antwortet nicht. Leg die Platte gleich noch einmal auf.'}}
 };
-const edition=async(r,a,t)=>{
+const edition=async(r,a,t,first)=>{
   const e=++et,ok=()=>t===at&&e===et;
   document.querySelectorAll('#eds .on').forEach(x=>x.classList.remove('on'));$('e'+r.id)?.classList.add('on');
-  let d;try{d=await getJson(`${CAA}release/${r.id}`)}catch{if(ok())$('hint').textContent='Diese Bilder laden gerade nicht';return}
+  let d;try{d=await getJson(`${CAA}release/${r.id}`)}catch{if(ok()){loading=false;$('hint').textContent='Diese Bilder laden gerade nicht'}return}
   if(!ok())return;
   const PRE=['Front','Back','Medium','Booklet','Poster','Liner','Panel','Obi','Sticker'],rank=k=>{const i=PRE.indexOf(k);return i<0?99:i};
   const imgs=(d.images||[]).filter(x=>!/\.pdf$/i.test(x.image||'')).map(x=>{
     const th=x.thumbnails||{},ty=[...(x.types?.length?x.types:['Other'])].sort((p,q)=>rank(p)-rank(q));
-    return{k:ty[0],name:ty.map(k=>KIND[k]||k).join(', '),comment:x.comment,big:https(th['1200']||th['500']||th.large||x.image),full:https(x.image)}});
+    return{k:ty[0],name:ty.map(k=>KIND[k]||k).join(', '),comment:x.comment,small:https(th['500']||th.large||th['1200']||x.image),big:https(th['1200']||th['500']||th.large||x.image),full:https(x.image)}});
   imgs.sort((x,y)=>['Poster','Liner','Panel'].includes(y.k)-['Poster','Liner','Panel'].includes(x.k));
-  setTable(a,imgs,/CD/.test(FORMAT(r))&&!/Vinyl/.test(FORMAT(r)));clearTimeout(tipH);tipH=setTimeout(tip,900);
+  loading=false;setTable(a,imgs,/CD/.test(FORMAT(r))&&!/Vinyl/.test(FORMAT(r)),first);clearTimeout(tipH);tipH=setTimeout(tip,900);
   $('tracks').hidden=true;
   mb(`release/${r.id}?inc=recordings`).then(x=>{
     if(!ok())return;const m=(x.media||[]).filter(y=>y.tracks?.length);$('tracks').hidden=!m.length;
@@ -437,7 +448,7 @@ $('slip').onsubmit=async e=>{
     if(hits.length)put(hits[0]);else $('msg').textContent='Nicht gefunden. Schreib Künstler und Album zusammen auf.';
   }catch{if(n===sn)$('msg').textContent='Das Archiv antwortet nicht. Versuch es gleich noch einmal.'}
 };
-const ask=()=>{at++;et++;auto(false);wake(false);clearTimeout(tipH);down();$('hint').textContent='';$('bar').hidden=$('hand').hidden=true;$('q').value='';$('msg').textContent='';
+const ask=()=>{at++;et++;auto(false);wake(false);clearTimeout(tipH);loading=false;down();$('hint').textContent='';$('bar').hidden=$('hand').hidden=true;$('q').value='';$('msg').textContent='';
   if(sleeve){const old=items;items=[];sleeve=null;old.forEach(o=>{o.el.style.transition='transform .45s ease-in';o.el.style.transform=`translate3d(${o.x-o.w/2+W*1.4}px,${o.y-o.h/2}px,0) rotate(${o.r+30}deg)`;setTimeout(()=>o.el.remove(),460)})}
   $('recent').replaceChildren(...load('regal',[]).slice(0,3).map(a=>h('button',{type:'button',textContent:`${a.artist}: ${a.title}`,onclick(){hits=[];put(a)}})));$('slip').classList.remove('away')};
 
