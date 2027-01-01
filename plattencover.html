@@ -87,8 +87,10 @@ button{border:0;background:none;cursor:pointer;min-height:44px;touch-action:mani
 #dk{--c:min(66vw,40vh,360px);--x:max(12px,calc(50% - var(--c)/2 - 100px))}
 #box{position:absolute;left:var(--x);bottom:calc(92px + env(safe-area-inset-bottom));width:calc(var(--c) + 44px);height:calc(var(--c) + 150px)}
 #box .back{position:absolute;left:14px;right:14px;bottom:30px;height:150px;background:linear-gradient(#5d3a1b,#2b170a);clip-path:polygon(7% 0,93% 0,100% 100%,0 100%)}
-#recs{position:absolute;left:22px;right:22px;bottom:92px;height:var(--c)}
-.rec{position:absolute;inset:0;transform-origin:50% 100%;background:#2a201a;box-shadow:0 -1px 0 #fff3,0 2px 9px #000a}
+#box,#recs{isolation:isolate}
+#recs{position:absolute;z-index:1;left:22px;right:22px;bottom:92px;height:var(--c)}
+.rec{position:absolute;inset:0;transform-origin:50% 100%;isolation:isolate}
+.tilt{position:absolute;inset:0;transform-origin:50% 100%;background:#2a201a;box-shadow:0 -1px 0 #fff3,0 2px 9px #000a}
 .rec img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}.rec i{position:absolute;inset:0;background:#140903;pointer-events:none}
 .rec b{position:absolute;right:10px;top:10px;width:54px;height:54px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:400 19px/1 Plakat,Impact,sans-serif;transform:rotate(12deg);box-shadow:0 2px 4px #0007}
 #box .wall{position:absolute;left:0;right:0;bottom:0;height:142px;z-index:60;border-radius:5px;background:repeating-linear-gradient(#0000 0 43px,#3a1f0c 43px 47px),repeating-linear-gradient(91deg,#0000 0 17px,#7a45171f 17px 19px,#0000 19px 31px,#fff2d014 31px 33px),linear-gradient(#d9a566,#b67d40);box-shadow:0 12px 20px #000a,inset 0 2px 0 #ffe0ad}
@@ -311,7 +313,7 @@ const mode=()=>{
 /* ---------- Drei Tische nebeneinander ---------- */
 let view=0,goH=0;
 const go=v=>{
-  v=Math.max(-1,Math.min(2,v));if(v!==1&&autoH)down();view=v;clearTimeout(goH);const D=['dk','d0','d1','d2'].map($);D.forEach(d=>d.style.visibility='');
+  v=Math.max(-1,Math.min(2,v));if(v!==-1&&cp!==ct&&crate.length){cheld=false;cp=ct;cdraw()}if(v!==1&&autoH)down();view=v;clearTimeout(goH);const D=['dk','d0','d1','d2'].map($);D.forEach(d=>d.style.visibility='');
   $('world').style.transform=`translateX(${(1-v)*100}%)`;goH=setTimeout(()=>D.forEach((d,i)=>d.style.visibility=i===v+1?'':'hidden'),calm?0:650);
   $('left').hidden=v<0;$('mixb').hidden=v>=0;$('right').hidden=v===2;$('left').querySelector('span').textContent=['','Kiste','Computer','Platte'][v+1];$('right').querySelector('span').textContent=['Computer','Platte','Lesen',''][v+1];
   if(v)$('q').blur();if(v===-1)zdata().catch(()=>{});mode();
@@ -932,7 +934,7 @@ const norm=t=>(t||'').normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]+/gu
 const mixed=l=>{l=[...l];for(let i=l.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[l[i],l[j]]=[l[j],l[i]]}return l};
 let crate=[],cp=0,cv=0,craf=0,cbusy=false,cTry=0;const cSeen=new Set(load('kisteGesehen',[]));
 /* Schwerpunkt der Kiste. Hier lässt sich die Mischung verstellen */
-const CORE=/^(Rock|Metal|Indie)$/,SIZE=13,COREN=10,NEWCORE=4;
+const CORE=/^(Rock|Metal|Indie)$/,SIZE=26,COREN=20,NEWCORE=8;
 const key=x=>norm(x.artist+x.title);
 /* zieht n Platten, je Richtung höchstens cap, kein Künstler doppelt, lange nicht Gesehenes zuerst */
 const pick=(l,n,cap,a)=>{const g={},out=[],pool=mixed(l);for(const x of[...pool.filter(x=>!cSeen.has(key(x))),...pool.filter(x=>cSeen.has(key(x)))])if(out.length<n&&(g[x.g]||0)<cap&&!a.has(x.artist)){g[x.g]=(g[x.g]||0)+1;a.add(x.artist);out.push(x)}return out};
@@ -943,7 +945,7 @@ const tagsOf=g=>(g.tags||[]).map(t=>t.name).join(' ');
 const newest=async()=>{
   const ago=new Date();ago.setMonth(ago.getMonth()-12);const from=ago.toISOString().slice(0,10),now=new Date().toISOString().slice(0,10),out=[];
   /* die 300 meistgehörten Alben des Monats, in drei Schritten, bis genug Passendes dabei ist */
-  for(let k=0;k<3&&out.filter(x=>x.core).length<9;k++){
+  for(let k=0;k<3&&out.filter(x=>x.core).length<14;k++){
     try{
       const d=await getJson(`https://api.listenbrainz.org/1/stats/sitewide/release-groups?count=100&offset=${k*100}&range=month`),ids=[...new Set((d.payload?.release_groups||[]).map(x=>x.release_group_mbid).filter(Boolean))];if(!ids.length)break;
       for(const g of await rgs(`rgid:(${ids.join(' OR ')})`)){const f=g['first-release-date']||'';
@@ -953,39 +955,43 @@ const newest=async()=>{
   return out;
 };
 const older=async l=>{
-  const esc=t=>t.replace(/["\\]/g,' '),gs=await rgs(l.map(x=>`(releasegroup:"${esc(x.title)}" AND artist:"${esc(x.artist)}")`).join(' OR '));
+  /* in Zehnergruppen fragen, damit bei häufigen Titeln nichts aus der Trefferliste fällt */
+  const esc=t=>t.replace(/["\\]/g,' '),gs=[];
+  for(let k=0;k<l.length;k+=10)gs.push(...await rgs(l.slice(k,k+10).map(x=>`(releasegroup:"${esc(x.title)}" AND artist:"${esc(x.artist)}")`).join(' OR ')).catch(()=>[]));
   return l.map(x=>{const t=norm(x.title),c=gs.filter(g=>norm(g.title)===t||norm(g.title).startsWith(t)||t.startsWith(norm(g.title))&&norm(g.title).length>3).filter(g=>{const a=norm(credit(g['artist-credit'])),b=norm(x.artist);return a.includes(b)||b.includes(a)})
     .map(g=>({g,s:(g['primary-type']==='Album'?4:0)-(g['secondary-types']?.length?2:0)+((g['first-release-date']||'').slice(0,4)===x.year?5:0)+(norm(g.title)===t?2:0)})).sort((p,q)=>q.s-p.s)[0];
     return c&&{...album(c.g),year:x.year,g:x.g,core:CORE.test(x.g)}}).filter(Boolean);
 };
 const fillCrate=async force=>{
-  const day=new Date().toLocaleDateString('sv'),old=load('kiste2',null);
+  const day=new Date().toLocaleDateString('sv'),old=load('kiste3',null);
   if(!force&&old?.day===day&&old.list?.length>5){if(!crate.length)setCrate(old.list);return}
   if(cbusy)return;cbusy=true;cTry=Date.now();cnote();
   try{
     const a=new Set(),alt=x=>+x.year<2000,of=g=>OLD.filter(x=>x.g===g);
-    const want=[...pick(of('Rock').filter(alt),2,2,a),...pick(of('Rock').filter(x=>!alt(x)),2,2,a),...pick(of('Metal'),3,3,a),...pick(of('Indie'),3,3,a),...pick(OLD.filter(x=>!CORE.test(x.g)),3,1,a)];
+    const want=[...pick(of('Rock').filter(alt),5,5,a),...pick(of('Rock').filter(x=>!alt(x)),3,3,a),...pick(of('Metal'),8,8,a),...pick(of('Indie'),7,7,a),...pick(OLD.filter(x=>!CORE.test(x.g)),7,1,a)];
     const[n,o]=await Promise.all([newest().catch(()=>[]),older(want).catch(()=>[])]);
     if(n.length)save('neue',mixed(n).slice(0,40));
-    const by=new Set(o.map(x=>x.artist)),uniq=mixed(n).filter(x=>!by.has(x.artist)&&by.add(x.artist)),cand=[...uniq.filter(x=>x.core).slice(0,NEWCORE+2),...uniq.filter(x=>!x.core).slice(0,2),...o];
+    const by=new Set(o.map(x=>x.artist)),uniq=mixed(n).filter(x=>!by.has(x.artist)&&by.add(x.artist)),cand=[...uniq.filter(x=>x.core).slice(0,NEWCORE+2),...uniq.filter(x=>!x.core).slice(0,6),...o];
     const ok=await Promise.all(cand.map(x=>fetchPic(cover(x.id,250)))),good=cand.filter((x,i)=>ok[i]),f=(neu,core)=>mixed(good.filter(x=>!!x.neu===neu&&!!x.core===core));
-    const nc=f(true,true).slice(0,NEWCORE),no=f(true,false).slice(0,1),oc=f(false,true).slice(0,COREN-nc.length),oo=f(false,false).filter(x=>!no.some(y=>/pop/i.test(y.g))||x.g!=='Pop').slice(0,SIZE-COREN-no.length);
+    const nc=f(true,true).slice(0,NEWCORE),no=f(true,false).filter((p=>x=>!/pop/i.test(x.g)||!p++)(0)).slice(0,2),oc=f(false,true).slice(0,COREN-nc.length),oo=f(false,false).filter(x=>!no.some(y=>/pop/i.test(y.g))||x.g!=='Pop').slice(0,SIZE-COREN-no.length);
     /* Neues gleichmäßig zwischen Altes verteilen */
     const N=mixed([...nc,...no]),A=mixed([...oc,...oo]),list=[],step=N.length?Math.max(1,Math.round(A.length/N.length)):99;
     while(N.length||A.length){list.push(...A.splice(0,step));if(N.length)list.push(N.shift())}
     if(!list.length)throw 0;
-    list.forEach(x=>cSeen.add(norm(x.artist+x.title)));save('kisteGesehen',[...cSeen].slice(-90));save('kiste2',{day:n.length?day:'',list});setCrate(list);
+    list.forEach(x=>cSeen.add(norm(x.artist+x.title)));save('kisteGesehen',[...cSeen].slice(-110));save('kiste3',{day:n.length?day:'',list});setCrate(list);
   }catch{if(old?.list?.length&&!crate.length)setCrate(old.list)}
   cbusy=false;cnote();
 };
 const setCrate=l=>{
-  crate=l.map((a,i)=>{const e=E('div','rec'),s=E('i');e.append(pic(cover(a.id,500),''),s);if(a.neu)e.append(E('b','','NEU'));e.style.zIndex=50-i;e._i=i;return{a,e,s}});
+  crate=l.map((a,i)=>{const e=E('div','rec'),k=E('div','tilt'),s=E('i');k.append(later(cover(a.id,500)),s);if(a.neu)k.append(E('b','','NEU'));e.append(k);e.style.zIndex=l.length-i;e.style.display='none';e._i=i;return{a,e,s,k}});
   $('recs').replaceChildren(...crate.map(c=>c.e));cp=-1.5;ct=0;cv=0;cspin();cnote();
 };
 let ct=0,cheld=false,cn=-1;
-const cdraw=()=>crate.forEach(({e,s},i)=>{
-  const d=i-cp,on=d>-1.02&&d<6.5;e.style.display=on?'':'none';if(!on)return;
-  const f=Math.max(0,-d);e.style.transform=f?`perspective(900px) translateY(${f*26}px) rotateX(${5-f*84}deg)`:`perspective(900px) translate3d(${(i%3-1)*3}px,${-d*29}px,${-d*40}px) rotateX(5deg) rotate(${(i*7%5-2)*.35}deg)`;
+/* Safari steckt gekippte Nachbarn beim Tischwechsel ineinander. Darum liegen alle Hüllen flach, nur die umkippende dreht sich in sich */
+const cdraw=()=>crate.forEach(({e,s,k,go},i)=>{
+  const d=i-cp,on=d>-1&&d<6.5;if(d<9&&d>-3)wakeImgs(e);e.style.display=on?'':'none';if(!on)k.style.transform='';if(!on||go)return;
+  const f=Math.max(0,-d),z=900/(900+Math.max(0,d)*40);
+  e.style.transform=f?`translateY(${f*26}px)`:`translate(${(i%3-1)*3}px,${-d*29*z}px) scale(${z}) rotate(${(i*7%5-2)*.35}deg)`;k.style.transform=f?`perspective(900px) rotateX(${-f*80}deg)`:'';
   e.style.opacity=f>.7?(1-f)/.3:d>5.5?6.5-d:1;s.style.opacity=f?f*.5:Math.min(.5,d*.09);
 });
 const cspin=()=>{if(!craf)craf=requestAnimationFrame(function t(){if(!cheld){const d=ct-cp;cp+=calm?d:d*.17;if(Math.abs(d)<.003)cp=ct}cdraw();const n=Math.max(0,Math.min(crate.length-1,Math.round(cp)));if(n!==cn)cnote();craf=cheld||cp!==ct?requestAnimationFrame(t):0})};
@@ -994,8 +1000,8 @@ const cnote=()=>{
   b.hidden=!c;if(c){b.replaceChildren(E('strong','',c.title),E('span','',c.artist),E('small','',[c.year,c.g].filter(Boolean).join(', ')));if(!known.has('kiste'))b.append(E('small','tipp','Runterwischen blättert, antippen legt auf'));else if(!known.has('zine'))b.append(E('small','tipp','Rechts steckt ein Musikmagazin. Zieh es raus'))}
   $('chint').textContent=c?'':cbusy?'Die Kiste wird gerade gefüllt …':'Die Kiste ist leer. Tipp auf „Neu mischen“';
 };
-const ctake=i=>{const c=crate[i];if(!c||c.go)return;done('kiste');c.go=1;c.e.style.transition='transform .4s ease-in,opacity .4s';c.e.style.transform='perspective(900px) translateY(-85%) rotateX(0)';c.e.style.opacity=0;
-  setTimeout(()=>{hits=[];const{id,title,artist,artistId,year}=c.a;go(0);put({id,title,artist,artistId,year});setTimeout(()=>{c.go=0;c.e.style.transition='';cdraw()},700)},calm?0:330)};
+const ctake=i=>{const c=crate[i];if(!c||c.go)return;done('kiste');c.go=1;c.e.style.transition='transform .4s ease-in,opacity .4s';c.e.style.transform='translateY(-85%)';c.e.style.opacity=0;
+  setTimeout(()=>{hits=[];const{id,title,artist,artistId,year}=c.a;go(0);put({id,title,artist,artistId,year});setTimeout(()=>{c.go=0;c.e.style.transition='';cdraw()},900)},calm?0:330)};
 {
   const D=$('dk');let s=null;
   D.addEventListener('pointerdown',e=>{if(e.target.closest('button')||!e.isPrimary)return;try{D.setPointerCapture(e.pointerId)}catch{}s={x:e.clientX,y:e.clientY,l:e.clientY,p:cp,t:e.timeStamp,el:e.target.closest('.rec')};cheld=true;cv=0;cspin()});
