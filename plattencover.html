@@ -23,12 +23,13 @@ button{border:0;background:none;cursor:pointer;min-height:44px;touch-action:mani
 :focus-visible{outline:3px solid #fff;outline-offset:2px}
 
 #table{position:fixed;inset:0;touch-action:none;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.it{position:absolute;left:0;top:0;will-change:transform;cursor:grab}
+.it{position:absolute;left:0;top:0;cursor:grab}
 .flip,.face{position:absolute;inset:0}
-.flip{transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,.1,.2,1)}
+.two>.flip{transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,.1,.2,1)}
 .flipped>.flip{transform:rotateY(180deg)}
-.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--paper);box-shadow:1px 3px 7px #0009;overflow:hidden}
-.held{will-change:auto}
+.two .face{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.it:not(.two) .face.b{display:none}
+.face{background:var(--paper);box-shadow:1px 3px 7px #0009;overflow:hidden}
 .held .face{box-shadow:6px 18px 32px #0009}
 .face.b{transform:rotateY(180deg)}
 .face img,.disc img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
@@ -42,15 +43,7 @@ button{border:0;background:none;cursor:pointer;min-height:44px;touch-action:mani
 @keyframes leaf{to{transform:perspective(900px) rotateY(-105deg)}}
 .heft .face:not(.b){box-shadow:1px 3px 7px #0009,2px 2px 0 #e9dfc9,4px 4px 0 #cbbfa6}
 .page{position:absolute;right:6px;bottom:6px;font-size:13px;padding:2px 8px;border-radius:9px;background:#f6eeddd9;z-index:3}
-.record .face,.record .flip,.disc{border-radius:50%}
-.record .face{background:#0d0b0a}
-.disc{position:absolute;inset:0;overflow:hidden;background:repeating-radial-gradient(circle,#1c1816 0 1px,#0c0a09 2px 4px);animation:spin 1.8s linear infinite;animation-play-state:paused}
-.playing .disc{animation-play-state:running}
-@keyframes spin{to{transform:rotate(1turn)}}
-.lab{position:absolute;inset:32%;border-radius:50%;overflow:hidden;background:var(--red);display:grid;place-items:center;text-align:center;font:11px/1.15 var(--hand);color:#fff;padding:3%}
-.lab img{object-fit:cover}.cd .lab{inset:0}.cd .disc{background:#ccc}
-.shine{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:conic-gradient(from 20deg,#fff0 0 8%,#fff3 13%,#fff0 19% 56%,#fff2 63%,#fff0 70%)}
-.shine::after{content:"";position:absolute;inset:48.8%;border-radius:50%;background:#6b3f25}
+
 
 #slip{position:fixed;z-index:20;left:50%;top:38%;width:min(84vw,380px);margin-left:max(-42vw,-190px);padding:34px 22px 20px;background:var(--paper) repeating-linear-gradient(transparent 0 35px,#7c9cb54d 35px 36px);transform:translateY(-50%) rotate(-2deg);box-shadow:3px 10px 24px #0009;transition:transform .5s cubic-bezier(.3,1.3,.5,1),opacity .3s}
 #slip::before,.tape::before{content:"";position:absolute;left:50%;top:-13px;width:108px;height:27px;margin-left:-54px;background:#f2dfa4d9;transform:rotate(1.5deg)}
@@ -69,6 +62,11 @@ button{border:0;background:none;cursor:pointer;min-height:44px;touch-action:mani
 .bar button:active{background:#fff2}.bar .on{background:var(--red)}
 .bar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #hand{z-index:11}#hand button{flex-direction:row;font-size:16px;max-width:230px;background:#fff1}#hand .main{background:var(--tape);color:var(--ink)}
+#load{align-items:center;gap:14px;padding:14px 16px calc(14px + env(safe-area-inset-bottom));z-index:12}
+#load div{flex:1;max-width:420px}#load p{margin:0 0 8px;font-weight:600}#load button{flex:none;padding:0 14px;min-height:44px;background:#fff1;font-size:15px}
+.track{display:block;height:8px;border-radius:4px;background:#ffffff2e;overflow:hidden}.track i{display:block;height:100%;width:30%;border-radius:4px;background:#ffb23e;transition:width .25s}
+.track.wait i{animation:wander 1.1s ease-in-out infinite alternate}@keyframes wander{from{transform:translateX(0)}to{transform:translateX(233%)}}
+#slip .track{background:#2a1c1426;margin-top:14px}#slip .track i{background:var(--red)}
 #dim{position:absolute;inset:0;z-index:90000;background:#120804c7;opacity:0;pointer-events:none;transition:opacity .25s}
 #dim.on{opacity:1;pointer-events:auto}
 
@@ -97,6 +95,7 @@ ol{margin:4px 0;padding-left:1.8em}li{padding:3px 0}
   <h1>Was läuft gerade?</h1>
   <input id="q" type="search" placeholder="Künstler, Album" aria-label="Künstler und Album" autocomplete="off" autocorrect="off" enterkeyhint="go">
   <button class="go">Suchen</button>
+  <span class="track wait" id="seek" hidden><i></i></span>
   <p id="msg" role="status"></p>
   <div id="recent"></div>
 </form>
@@ -107,6 +106,7 @@ ol{margin:4px 0;padding-left:1.8em}li{padding:3px 0}
   <button id="auto"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>Diashow</button>
   <button id="info"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.2v.1"/></svg>Infos</button>
 </nav>
+<div class="bar" id="load" hidden><div><p id="loadt" role="status"></p><span class="track wait" id="loadb"><i></i></span></div><button id="cancel">Abbrechen</button></div>
 <nav class="bar" id="hand" hidden>
   <button id="stop" hidden>Diashow beenden</button>
   <button id="act">Umdrehen</button>
@@ -151,6 +151,7 @@ const pic=(src,alt='')=>{const i=h('img',{alt,draggable:false,decoding:'async'})
 const album=g=>({id:g.id,title:g.title,artist:credit(g['artist-credit']),artistId:g['artist-credit']?.[0]?.artist?.id,year:(g['first-release-date']||'').slice(0,4)});
 
 /* ---------- Tisch: jedes Ding hat Lage, Drehung, Größe und Schwung ---------- */
+let loading=false,thin=false;
 const T=$('table'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let W=innerWidth,H=innerHeight,S=300,items=[],sleeve=null,top=10,raf=0,prev=0,lean=null;
 const size=()=>{W=innerWidth;H=innerHeight;S=Math.min(W*.7,H*.44,460)};size();
@@ -166,7 +167,7 @@ const tuck=()=>{
   inside().forEach((o,i)=>{
     const want=i>2?-.05:[.15,.09,.045][i];o.pk=o.pk==null?want:o.pk+(want-o.pk)*.18;
     const ox=s.w/2+o.pk*S-o.w/2+(o.pull||0),[dx,dy]=rot(ox*s.s,0,s.r);
-    o.x=s.x+dx;o.y=s.y+dy;o.r=s.r;o.s=s.s*Math.min(1,s.h*.97/o.h);o.el.style.zIndex=s.z*1-1-i;o.el.style.visibility=i>2?'hidden':'';draw(o);
+    o.x=s.x+dx;o.y=s.y+dy;o.r=s.r;o.s=s.s*Math.min(1,s.h*.97/o.h);o.el.style.zIndex=s.z*1-1-i;o.el.style.display=i>2?'none':'';draw(o);
     if(Math.abs(want-o.pk)>.002)o.busy=true;else o.busy=false;
   });
 };
@@ -179,10 +180,10 @@ const step=now=>{
       for(const p of['x','y','r','s']){const d=t[p]-o[p];o[p]+=d*k;far+=Math.abs(d)*(p==='s'?100:1)}
       if(far<.6){Object.assign(o,{x:t.x,y:t.y,r:t.r,s:t.s});o.to=null}else busy=true;draw(o);
     }else if(!o.held){
-      if(lean&&!o.up){const g=o===sleeve?.25:o.kind==='record'?.8:.5;o.vx+=lean[0]*g*dt;o.vy+=lean[1]*g*dt}
+      if(lean&&!o.up){const g=o===sleeve?.25:.5;o.vx+=lean[0]*g*dt;o.vy+=lean[1]*g*dt}
       if(Math.abs(o.vx)+Math.abs(o.vy)+Math.abs(o.vr)>.05){
         o.x+=o.vx*dt;o.y+=o.vy*dt;o.r+=o.vr*dt;const f=Math.pow(.92,dt);o.vx*=f;o.vy*=f;o.vr*=f;
-        const m=20;if(o.x<m||o.x>W-m){o.x=Math.max(m,Math.min(W-m,o.x));o.vx*=-.4}
+        const m=o===sleeve?o.w*.42:20;if(o.x<m||o.x>W-m){o.x=Math.max(m,Math.min(W-m,o.x));o.vx*=-.4}
         if(o.y<m+30||o.y>H-90){o.y=Math.max(m+30,Math.min(H-90,o.y));o.vy*=-.4}
         busy=true;draw(o);
       }else o.vx=o.vy=o.vr=0;
@@ -207,19 +208,19 @@ const ready=o=>{
 const warm=()=>{inside().slice(0,4).forEach(ready)};
 /* Original nur bei starkem Zoom laden und beim Ablegen wieder freigeben: spart Speicher, läuft flüssiger */
 const crisp=async o=>{
-  if(!o.up||o.s<fit(o)*1.6||!o.full||o.kind==='heft'||o.kind==='record'||o.sharp)return;o.sharp=1;
+  if(!o.up||o.s<fit(o)*1.6||!o.full||o.kind==='heft'||thin||o.sharp)return;o.sharp=1;
   const p=new Image();p.src=o.full;try{await p.decode();if(o.up&&o.img){o.low=o.mid||o.img.src;o.img.src=o.full}else o.sharp=0}catch{}
 };
-const free=o=>{o.in=false;o.pull=0;o.el.style.visibility='';ready(o);if(o.kind==='record')o.el.classList.add('playing');front(o);warm();label()};
-const stow=o=>{if(o.up)o.up=null;o.in=true;o.out=false;o.to=null;o.pk=.6;o.pull=0;o.vx=o.vy=o.vr=0;o.el.classList.remove('flipped','playing');items=[...items.filter(x=>x!==o)];items.splice(items.indexOf(sleeve)+1,0,o);tuck();label();kick()};
+const free=o=>{o.in=false;o.pull=0;o.el.style.display='';ready(o);front(o);warm();label()};
+const stow=o=>{if(o.up)o.up=null;o.in=true;o.out=false;o.to=null;o.pk=.6;o.pull=0;o.vx=o.vy=o.vr=0;o.el.classList.remove('flipped');items=[...items.filter(x=>x!==o)];items.splice(items.indexOf(sleeve)+1,0,o);tuck();label();kick()};
 const label=()=>{$('spillt').textContent=inside().length?'Auspacken':'Einpacken'};
 
 /* Es gibt genau zwei Zustände: auf dem Tisch (Größe 1) oder in der Hand (groß, Tisch abgedunkelt) */
 const fit=o=>Math.min(W*.96/o.w,(H-150)/o.h);
 const mode=()=>{
-  const o=items.find(i=>i.up);$('dim').classList.toggle('on',!!o);$('hand').hidden=!o;$('bar').hidden=!!o||!sleeve;
+  const o=items.find(i=>i.up);$('dim').classList.toggle('on',!!o);$('hand').hidden=!o;$('bar').hidden=!!o||!sleeve||loading;$('load').hidden=!loading;
   $('stop').hidden=!autoH;$('act').hidden=!!autoH||(o?.kind==='heft'&&o.pages.length<2);
-  if(o)$('act').textContent=o.kind==='record'?'Drehen / Stopp':o.kind==='heft'?'Umblättern':'Umdrehen';
+  if(o)$('act').textContent=o.kind==='heft'?'Umblättern':'Umdrehen';
   tip();
 };
 /* Nach jeder Geste rastet das Bild sauber ein */
@@ -233,13 +234,13 @@ const spot=()=>({x:rnd(W*.25,W*.75),y:rnd(H*.22,H*.7),r:rnd(-18,18)});
 const lift=(o,keep)=>{
   const was=o.up||(o.in?spot():{x:keep?.x??o.x,y:keep?.y??o.y,r:keep?.r??o.r});if(o.in)free(o);
   items.filter(i=>i.up&&i!==o).forEach(i=>lay(i,true));
-  o.up=was;o.out=true;o.z=90001;o.el.style.zIndex=90001;o.el.classList.add('held');
+  clearTimeout(o.flat);o.el.classList.add('two');o.up=was;o.out=true;o.z=90001;o.el.style.zIndex=90001;o.el.classList.add('held');
   settle(o,!keep);crisp(o);mode();
   const pg=o.pg,mid=o.pages?o.pages[pg].big:o.mid;
   if(mid&&o.img&&!o.low&&o.img.src!==mid){const i=new Image();i.src=mid;i.decode().then(()=>{if(!o.low&&o.pg===pg)o.img.src=mid}).catch(()=>{})}
 };
 const lay=(o,quiet)=>{
-  if(!o.up)return;const m=40;o.to={x:Math.max(m,Math.min(W-m,o.up.x)),y:Math.max(70,Math.min(H-130,o.up.y)),r:o.up.r,s:1};o.up=null;o.el.classList.remove('held','flipped');front(o);
+  if(!o.up)return;const m=40;o.to={x:Math.max(m,Math.min(W-m,o.up.x)),y:Math.max(70,Math.min(H-130,o.up.y)),r:o.up.r,s:1};o.up=null;o.el.classList.remove('held','flipped');o.flat=setTimeout(()=>o.el.classList.remove('two'),650);front(o);
   if(o.low){o.img.src=o.low;o.low=null;o.sharp=0}if(!quiet)mode();kick();
 };
 const down=()=>{auto(false);items.filter(i=>i.up).forEach(o=>lay(o));mode()};
@@ -251,17 +252,15 @@ const turn=(o,d)=>{
   o.pg=n;o.sharp=0;o.no.textContent=`${n+1}/${o.pages.length}`;new Image().src=o.pages[(n+1)%o.pages.length].big;
 };
 const tapOn=(o,x)=>{
-  if(o.kind==='record'){o.el.classList.toggle('playing');done('flip');return}
   if(o.kind==='heft'&&o.pages.length>1){turn(o,x<W*.35?-1:1);done('flip');return}
   o.el.classList.toggle('flipped');done('flip');
 };
 const spill=()=>{
-  if(sleeve)sleeve.shook=true;
-  const all=inside().slice(0,12);if(!all.length)return;done('shake');done('pull');
+  const all=inside().slice(0,thin?6:12);if(!all.length)return;done('shake');done('pull');
   all.reverse().forEach((o,i)=>setTimeout(()=>{if(!items.includes(o)||!o.in)return;free(o);o.out=true;
     o.to={x:rnd(W*.16,W*.84),y:rnd(H*.17,H*.8),r:rnd(-32,32),s:1};kick()},calm?0:i*55));
 };
-const tidy=()=>{down();sleeve.shook=false;for(const o of items.filter(o=>!o.in&&o!==sleeve).sort((a,b)=>b.n-a.n))stow(o);
+const tidy=()=>{down();for(const o of items.filter(o=>!o.in&&o!==sleeve).sort((a,b)=>b.n-a.n))stow(o);
   sleeve.el.classList.remove('flipped');sleeve.to={x:W*.45,y:H*.46,r:rnd(-3,3),s:1};front(sleeve);warm();kick()};
 
 /* ---------- Finger ---------- */
@@ -345,8 +344,7 @@ for(const ev of['gesturestart','gesturechange','contextmenu'])document.addEventL
 /* ---------- Kleine Tipps, jeder nur bis er einmal geklappt hat ---------- */
 const TIPS=[['pull','Zieh rechts etwas aus der Hülle'],['take','Tipp etwas an, um es groß zu sehen'],['shake','Schüttel die Hülle kräftig']];
 const known=new Set(load('tipps2',[]));let tipH=0;
-let loading=false;
-const tip=()=>{if(!sleeve)return;if(loading){$('hint').textContent='Der Rest kommt gleich …';return}if(items.some(o=>o.up)){$('hint').textContent=known.has('flip')||autoH?'':'Antippen dreht um, zwei Finger zoomen';return}
+const tip=()=>{if(!sleeve)return;if(loading){$('hint').textContent='';return}if(items.some(o=>o.up)){$('hint').textContent=known.has('flip')||autoH?'':'Antippen dreht um, zwei Finger zoomen';return}
   const t=TIPS.find(([k])=>!known.has(k));$('hint').textContent=t&&items.length>2?t[1]:''};
 const done=k=>{if(known.has(k))return;known.add(k);save('tipps2',[...known]);$('hint').textContent='';clearTimeout(tipH);tipH=setTimeout(tip,1600)};
 
@@ -356,31 +354,33 @@ const FORMAT=r=>[...new Set((r.media||[]).map(m=>m.format).filter(Boolean))].joi
 let at=0,et=0,cur=null,hits=[];
 const clear=()=>{auto(false);items.forEach(o=>o.el.remove());items=[];sleeve=act=g=null;pts.clear();top=1000;$('dim').classList.remove('on');$('hand').hidden=true};
 const note=(o,head,...small)=>o.b.replaceChildren(h('div',{className:'face note',style:'box-shadow:none'},head,...small.filter(Boolean).map(t=>h('small',{textContent:t}))));
-const setTable=(a,imgs,cd,keep)=>{
-  /* keep: Artwork kommt nach. Nichts neu aufbauen, nur dazustecken */
-  keep=keep&&sleeve&&items.find(o=>o.kind==='record');if(!keep)clear();
-  const url=x=>x.big,take=k=>{const i=imgs.findIndex(x=>x.k===k);return i<0?null:imgs.splice(i,1)[0]};
-  const f=take('Front'),b=take('Back');
-  if(keep){if(f){const i=new Image(),o=sleeve;i.onload=()=>{if(!o.low)o.img.src=i.src};i.src=url(f);o.full=f.full}}
-  else{
-    sleeve=make('sleeve',{w:S,h:S,name:'Cover',full:f?.full,ok:true,n:-1,y:-S,x:W*.45,r:-14});
-    sleeve.img=pic(f?url(f):cover(a.id,500),'Cover: '+a.title);sleeve.a.append(sleeve.img);sleeve.fit=1;
-    top=2000;front(sleeve);sleeve.to={x:W*.45,y:H*.46,r:rnd(-4,3),s:1};
-  }
-  if(b)sleeve.b.replaceChildren(pic(url(b),'Rückseite'));else if(!keep)note(sleeve,a.title,a.artist);
-  const m=take('Medium'),rec=keep||make('record',{w:S*.95,h:S*.95,name:'Platte',ok:true});
-  const face=im=>{const l=h('div',{className:'lab'});l.append(im?pic(url(im)):h('span',{textContent:a.title}));return[h('div',{className:'disc'},l),h('div',{className:'shine'})]};
-  rec.el.classList.toggle('cd',!!cd);if(!keep||m||cd){rec.a.replaceChildren(...face(m));rec.b.replaceChildren(...face(m))}
-  const list=keep?[]:[sleeve,rec];
-  const book=imgs.filter(x=>x.k==='Booklet'),rest=imgs.filter(x=>x.k!=='Booklet');
-  if(book.length){const o=make('heft',{max:.86,name:'Booklet',pages:book,pg:0,src:book[0].small,full:book[0].full});o.no=h('span',{className:'page',textContent:`1/${book.length}`});if(book.length>1)o.a.append(o.no);note(o,'Booklet');list.push(o)}
-  for(const x of rest)list.push(paper(x));
-  const n0=keep?items.length:0;
-  list.forEach((o,i)=>{o.n=n0+i;if(o!==sleeve)o.in=true;o.el.style.visibility='hidden'});sleeve.el.style.visibility='';
-  items=keep?[...items,...list]:list;tuck();warm();label();mode();kick();
-  /* schon geschüttelt? Dann fällt der Rest gleich hinterher */
-  if(keep&&sleeve.shook&&list.length)setTimeout(()=>{if(items.includes(list[0]))spill()},250);
+const begin=(a,src)=>{
+  clear();
+  sleeve=make('sleeve',{w:S,h:S,name:'Cover',ok:true,n:-1,y:-S,x:W*.45,r:-14});
+  sleeve.img=pic(src,'Cover: '+a.title);sleeve.a.append(sleeve.img);sleeve.fit=1;note(sleeve,a.title,a.artist);
+  top=2000;front(sleeve);sleeve.to={x:W*.45,y:H*.43,r:rnd(-4,3),s:1};items=[sleeve];
+  busy('Artwork wird gesucht …');kick();
 };
+/* Erst wenn alles da ist, kommt es in die Hülle. Danach ändert sich auf dem Tisch nichts mehr von selbst */
+const fillTable=(imgs,pics)=>{
+  imgs=[...imgs];const take=k=>{const i=imgs.findIndex(x=>x.k===k);return i<0?null:imgs.splice(i,1)[0]};
+  const f=take('Front'),b=take('Back');
+  if(f){const o=sleeve;o.full=f.full;o.mid=f.big;if(!o.low)o.img.src=f.small}
+  if(b)sleeve.b.replaceChildren(pic(b.big,'Rückseite'));
+  const list=[],book=imgs.filter(x=>x.k==='Booklet');
+  if(book.length){const o=make('heft',{max:.86,name:'Booklet',pages:book,pg:0,src:book[0].small,full:book[0].full});o.no=h('span',{className:'page',textContent:`1/${book.length}`});if(book.length>1)o.a.append(o.no);note(o,'Booklet');list.push(o)}
+  for(const x of imgs)if(x.k!=='Booklet')list.push(paper(x));
+  for(const x of pics)list.push(paper(x,'photo'));
+  list.forEach((o,i)=>{o.n=i;o.in=true;o.el.style.display='none'});
+  if(!sleeve.up&&!sleeve.held)sleeve.to={x:W*.45,y:H*.43,r:rnd(-4,3),s:1};
+  items=[sleeve,...list];tuck();warm();label();busy(null);
+  if(!list.length)$('hint').textContent='Hier gibt es nur das Cover. Unter Infos findest du andere Pressungen';
+  kick();
+};
+const busy=(text,n,all)=>{loading=text!=null;if(loading){$('loadt').textContent=text;const b=$('loadb');b.classList.toggle('wait',!all);b.firstChild.style.width=all?Math.max(4,n/all*100)+'%':''}mode()};
+const fail=t=>{busy(null);$('hint').textContent=t};
+/* lädt ein Bild vollständig vor; false, wenn es nicht kommt */
+const fetchPic=u=>new Promise(ok=>{const i=new Image(),t=setTimeout(()=>ok(false),15000);i.onload=()=>{clearTimeout(t);ok(true)};i.onerror=()=>{clearTimeout(t);ok(false)};i.src=u});
 const paper=(x,kind='paper')=>{const o=make(kind,{max:kind==='photo'?.68:x.k==='Poster'?1:.9,name:x.name,src:x.small||x.big,mid:x.big,full:x.full});note(o,x.name,x.comment,x.lic);return o};
 
 const put=async a=>{
@@ -393,34 +393,43 @@ const put=async a=>{
   const o=hits.filter(x=>x.id!==a.id);$('otherbox').hidden=!o.length;
   $('others').replaceChildren(...o.map(x=>h('button',{onclick(){$('dlg').close();put(x)}},h('i',{},pic(cover(x.id,250))),[x.title,x.artist,x.year].filter(Boolean).join(', '))));
   save('regal',[a,...load('regal',[]).filter(x=>x.id!==a.id)].slice(0,60));
-  loading=true;setTable(a,[],false);wake(true);
+  begin(a,cover(a.id,500));wake(true);
   try{
     const d=await mb(`release?release-group=${a.id}&inc=media+labels&limit=100`);if(t!==at)return;
     const n=r=>r['cover-art-archive']?.count||0,rels=(d.releases||[]).filter(n).sort((x,y)=>n(y)-n(x));
-    if(!rels.length){loading=false;$('hint').textContent='Zu dieser Platte gibt es im Archiv leider keine Bilder';return}
+    if(!rels.length){fail('Zu diesem Album gibt es im Archiv leider keine Bilder');return}
     $('edbox').hidden=rels.length<2;
     $('eds').replaceChildren(...rels.slice(0,40).map(r=>{const i=h('i');if(r['cover-art-archive'].front){const im=pic(cover(r.id,250,'release'));im.loading='lazy';i.append(im)}
       return h('button',{id:'e'+r.id,onclick(){$('dlg').close();edition(r,a,t)}},i,[FORMAT(r),r.country,(r.date||'').slice(0,4),r['label-info']?.[0]?.label?.name].filter(Boolean).join(', ')+` (${n(r)} ${n(r)===1?'Bild':'Bilder'})`)}));
     await edition(rels[0],a,t,true);
-  }catch{if(t===at){loading=false;$('hint').textContent='Das Archiv antwortet nicht. Leg die Platte gleich noch einmal auf.'}}
+  }catch{if(t===at)fail('Das Archiv antwortet nicht. Such das Album gleich noch einmal.')}
 };
 const edition=async(r,a,t,first)=>{
   const e=++et,ok=()=>t===at&&e===et;
   document.querySelectorAll('#eds .on').forEach(x=>x.classList.remove('on'));$('e'+r.id)?.classList.add('on');
-  let d;try{d=await getJson(`${CAA}release/${r.id}`)}catch{if(ok()){loading=false;$('hint').textContent='Diese Bilder laden gerade nicht'}return}
+  if(!first)begin(a,cover(r.id,500,'release'));
+  const later=photos(a).catch(()=>[]);
+  let d;try{d=await getJson(`${CAA}release/${r.id}`)}catch{if(ok())fail('Diese Bilder laden gerade nicht. Versuch es gleich noch einmal.');return}
   if(!ok())return;
   const PRE=['Front','Back','Medium','Booklet','Poster','Liner','Panel','Obi','Sticker'],rank=k=>{const i=PRE.indexOf(k);return i<0?99:i};
-  const imgs=(d.images||[]).filter(x=>!/\.pdf$/i.test(x.image||'')).map(x=>{
+  let imgs=(d.images||[]).filter(x=>!/\.pdf$/i.test(x.image||'')&&!(x.types||[]).some(k=>k==='Medium'||k==='Matrix/Runout')).map(x=>{
     const th=x.thumbnails||{},ty=[...(x.types?.length?x.types:['Other'])].sort((p,q)=>rank(p)-rank(q));
     return{k:ty[0],name:ty.map(k=>KIND[k]||k).join(', '),comment:x.comment,small:https(th['500']||th.large||th['1200']||x.image),big:https(th['1200']||th['500']||th.large||x.image),full:https(x.image)}});
   imgs.sort((x,y)=>['Poster','Liner','Panel'].includes(y.k)-['Poster','Liner','Panel'].includes(x.k));
-  loading=false;setTable(a,imgs,/CD/.test(FORMAT(r))&&!/Vinyl/.test(FORMAT(r)),first);clearTimeout(tipH);tipH=setTimeout(tip,900);
+  /* alles vorladen, mit Zähler. Seiten 3 und weiter im Booklet kommen erst beim Umblättern */
+  let n=0,all=imgs.length;const show=()=>{if(ok())busy(`Lade Bild ${Math.min(n+1,all)} von ${all}`,n,all)};if(all)show();
+  let bk=0;const need=imgs.map(x=>x.k!=='Booklet'||bk++<2);
+  const got=await Promise.all(imgs.map(async(x,i)=>{const g=!need[i]||await fetchPic(x.small);n++;if(n<all)show();return g}));if(!ok())return;
+  imgs=imgs.filter((x,i)=>got[i]);
+  busy('Noch ein paar Künstlerfotos …');
+  let pics=await Promise.race([later,wait(7000).then(()=>[])]);if(!ok())return;
+  const g2=await Promise.all(pics.map(x=>fetchPic(x.small)));if(!ok())return;pics=pics.filter((x,i)=>g2[i]);
+  fillTable(imgs,pics);
   $('tracks').hidden=true;
   mb(`release/${r.id}?inc=recordings`).then(x=>{
     if(!ok())return;const m=(x.media||[]).filter(y=>y.tracks?.length);$('tracks').hidden=!m.length;
     $('tl').replaceChildren(...m.flatMap((y,i)=>[...(m.length>1?[h('p',{textContent:`${y.format||'Teil'} ${i+1}`})]:[]),h('ol',{},...y.tracks.map(k=>{const s=Math.round((k.length||0)/1000);return h('li',{textContent:k.title+(s?` (${Math.floor(s/60)}:${String(s%60).padStart(2,'0')})`:'')})}))]));
   }).catch(()=>{});
-  photos(a).then(l=>{if(!ok()||!l.length)return;const n=items.length;l.forEach((x,i)=>{const o=paper(x,'photo');o.n=n+i;o.in=true;o.el.style.visibility='hidden';items.push(o)});warm();label();kick()}).catch(()=>{});
 };
 
 /* Künstlerfotos: MusicBrainz, Wikidata, Commons. Urheber und Lizenz kommen auf die Fotorückseite */
@@ -434,21 +443,22 @@ const photos=async a=>{
   const[x,y]=await Promise.all([one?ask('titles='+encodeURIComponent('File:'+one)):[],cat?ask('generator=categorymembers&gcmtype=file&gcmlimit=40&gcmtitle='+encodeURIComponent('Category:'+cat)):[]]);
   const plain=s=>new DOMParser().parseFromString(s||'','text/html').body.textContent.replace(/\s+/g,' ').trim(),seen=new Set();
   const l=[...x,...y].filter(p=>{const m=p.imageinfo?.[0];return m&&m.mime==='image/jpeg'&&!seen.has(p.title)&&seen.add(p.title)}).slice(0,8).map(p=>{const m=p.imageinfo[0],e=m.extmetadata||{};
-    return{name:p.title.replace(/^File:|\.\w+$/g,'').slice(0,70),lic:['Foto: '+(plain(e.Artist?.value).slice(0,80)||'unbekannt'),plain(e.LicenseShortName?.value),'Wikimedia Commons'].filter(Boolean).join(', '),big:m.thumburl||m.url}});
+    return{name:p.title.replace(/^File:|\.\w+$/g,'').slice(0,70),lic:['Foto: '+(plain(e.Artist?.value).slice(0,80)||'unbekannt'),plain(e.LicenseShortName?.value),'Wikimedia Commons'].filter(Boolean).join(', '),small:(m.thumburl||m.url).replace(/\/1280px-/,'/500px-'),big:m.thumburl||m.url}});
   album4.set(a.artistId,l);return l;
 };
 
 /* ---------- Zettel mit der Frage ---------- */
 let sn=0;
 $('slip').onsubmit=async e=>{
-  e.preventDefault();const text=$('q').value.trim();if(!text)return;const n=++sn;$('msg').textContent='Ich such sie raus …';
+  e.preventDefault();const text=$('q').value.trim();if(!text)return;const n=++sn;$('msg').textContent='';$('seek').hidden=false;
   try{
     const d=await mb('release-group?dismax=true&limit=30&query='+encodeURIComponent(text));if(n!==sn)return;
     hits=(d['release-groups']||[]).map(g=>({...album(g),s:(g.score||0)+(g['primary-type']==='Album'?12:0)-(g['secondary-types']?.length?10:0)+Math.min(8,g.count||0)})).sort((a,b)=>b.s-a.s).slice(0,12).map(({s,...a})=>a);
     if(hits.length)put(hits[0]);else $('msg').textContent='Nicht gefunden. Schreib Künstler und Album zusammen auf.';
   }catch{if(n===sn)$('msg').textContent='Das Archiv antwortet nicht. Versuch es gleich noch einmal.'}
+  finally{if(n===sn)$('seek').hidden=true}
 };
-const ask=()=>{at++;et++;auto(false);wake(false);clearTimeout(tipH);loading=false;down();$('hint').textContent='';$('bar').hidden=$('hand').hidden=true;$('q').value='';$('msg').textContent='';
+const ask=()=>{at++;et++;auto(false);wake(false);clearTimeout(tipH);loading=false;down();$('hint').textContent='';$('bar').hidden=$('hand').hidden=$('load').hidden=true;$('q').value='';$('msg').textContent='';
   if(sleeve){const old=items;items=[];sleeve=null;old.forEach(o=>{o.el.style.transition='transform .45s ease-in';o.el.style.transform=`translate3d(${o.x-o.w/2+W*1.4}px,${o.y-o.h/2}px,0) rotate(${o.r+30}deg)`;setTimeout(()=>o.el.remove(),460)})}
   $('recent').replaceChildren(...load('regal',[]).slice(0,3).map(a=>h('button',{type:'button',textContent:`${a.artist}: ${a.title}`,onclick(){hits=[];put(a)}})));$('slip').classList.remove('away')};
 
@@ -475,12 +485,16 @@ $('tilt').onclick=async()=>{
   catch{$('tilt').textContent='Bewegung nicht erlaubt'}
 };
 
-$('new').onclick=ask;$('spill').onclick=()=>{inside().length?spill():tidy()};$('auto').onclick=()=>auto(true);$('stop').onclick=$('down').onclick=down;
+$('new').onclick=$('cancel').onclick=ask;$('spill').onclick=()=>{if(loading)return;inside().length?spill():tidy()};$('auto').onclick=()=>auto(true);$('stop').onclick=$('down').onclick=down;
 $('act').onclick=()=>{const o=items.find(i=>i.up);if(o)tapOn(o,W)};
 $('info').onclick=()=>{$('dlg').showModal();$('dlg').scrollTop=0};$('x').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
 T.addEventListener('pointerdown',()=>{if(autoH){auto(false);mode()}},true);
 let ow=innerWidth;addEventListener('resize',()=>{if(innerWidth===ow&&$('slip').contains(document.activeElement))return;ow=innerWidth;const w=W,q=H,s=S;size();for(const o of items){o.x*=W/w;o.y*=H/q;dims(o,o.w*S/s,o.h*S/s);if(o.up)settle(o,true);else if(o.to)Object.assign(o.to,{x:o.to.x*W/w,y:o.to.y*H/q});draw(o)}kick()});
-ask();
+/* Hat Safari die Seite wegen Speichermangels neu gestartet, ab dann sparsamer arbeiten */
+const flag=v=>{try{v?sessionStorage.setItem('offen','1'):sessionStorage.removeItem('offen')}catch{}};
+let fell=false;try{fell=sessionStorage.getItem('offen')==='1';if(fell)sessionStorage.setItem('sparsam','1');thin=sessionStorage.getItem('sparsam')==='1'}catch{}
+flag(!document.hidden);addEventListener('pagehide',()=>flag(false));document.addEventListener('visibilitychange',()=>flag(!document.hidden));
+ask();if(fell)$('msg').textContent='Safari hat die App wegen zu wenig Speicher neu gestartet. Ich lade jetzt kleinere Bilder.';
 }
 </script>
 </body>
