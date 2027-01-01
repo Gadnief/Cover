@@ -84,7 +84,8 @@ button{border:0;background:none;cursor:pointer;min-height:44px;touch-action:mani
 
 /* ---- ganz links: Plattenkiste ---- */
 #chint{position:absolute;left:24px;right:24px;top:calc(18px + env(safe-area-inset-top));margin:0;text-align:center;font:25px/1.2 var(--hand);color:#ffeccb;text-shadow:0 2px 4px #000a}
-#box{--c:min(76vw,42vh,380px);position:absolute;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));width:calc(var(--c) + 44px);height:calc(var(--c) + 150px);transform:translateX(-50%)}
+#dk{--c:min(66vw,40vh,360px);--x:max(12px,calc(50% - var(--c)/2 - 100px))}
+#box{position:absolute;left:var(--x);bottom:calc(92px + env(safe-area-inset-bottom));width:calc(var(--c) + 44px);height:calc(var(--c) + 150px)}
 #box .back{position:absolute;left:14px;right:14px;bottom:30px;height:150px;background:linear-gradient(#5d3a1b,#2b170a);clip-path:polygon(7% 0,93% 0,100% 100%,0 100%)}
 #recs{position:absolute;left:22px;right:22px;bottom:92px;height:var(--c)}
 .rec{position:absolute;inset:0;transform-origin:50% 100%;background:#2a201a;box-shadow:0 -1px 0 #fff3,0 2px 9px #000a}
@@ -92,10 +93,15 @@ button{border:0;background:none;cursor:pointer;min-height:44px;touch-action:mani
 .rec b{position:absolute;right:10px;top:10px;width:54px;height:54px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:400 19px/1 Plakat,Impact,sans-serif;transform:rotate(12deg);box-shadow:0 2px 4px #0007}
 #box .wall{position:absolute;left:0;right:0;bottom:0;height:142px;z-index:60;border-radius:5px;background:repeating-linear-gradient(#0000 0 43px,#3a1f0c 43px 47px),repeating-linear-gradient(91deg,#0000 0 17px,#7a45171f 17px 19px,#0000 19px 31px,#fff2d014 31px 33px),linear-gradient(#d9a566,#b67d40);box-shadow:0 12px 20px #000a,inset 0 2px 0 #ffe0ad}
 #box .wall::before,#box .wall::after{content:"";position:absolute;top:0;bottom:0;width:24px;background:radial-gradient(circle at 12px 21px,#4a4a4a 0 3px,#0000 4px),radial-gradient(circle at 12px 68px,#4a4a4a 0 3px,#0000 4px),radial-gradient(circle at 12px 115px,#4a4a4a 0 3px,#0000 4px),linear-gradient(90deg,#c08847,#a66f34);box-shadow:0 0 3px #0007}#box .wall::before{left:0;border-radius:5px 0 0 5px}#box .wall::after{right:0;border-radius:0 5px 5px 0}
-#box .wall span{position:absolute;inset:0;display:grid;place-items:center;font:400 62px/1 Plakat,Impact,sans-serif;letter-spacing:.06em;color:#4a260ed9;text-shadow:0 1px 0 #ffdca655}
+#box .wall span{position:absolute;inset:0;display:grid;place-items:center;font:400 54px/1 Plakat,Impact,sans-serif;letter-spacing:.06em;color:#4a260ed9;text-shadow:0 1px 0 #ffdca655}
 #ctag{position:absolute;left:50%;top:calc(18px + env(safe-area-inset-top));width:min(78vw,350px);transform:translateX(-50%) rotate(-1.2deg);background:var(--paper);box-shadow:2px 5px 12px #0009;padding:12px 16px 10px;text-align:center;font:18px/1.2 var(--hand)}
 #ctag strong{font:400 23px/1.15 Plakat,Impact,sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}#ctag span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:3px 0 2px}#ctag small{font:13px/1.2 var(--text);display:block}#ctag .tipp{margin-top:7px;padding-top:7px;border-top:1px dashed #b5aa94}
 #mixb{transform:rotate(-1.5deg)}#mixb:disabled{opacity:.75}
+
+/* ---- Heft neben der Kiste ---- */
+#zine{position:absolute;left:calc(var(--x) + var(--c) + 12px);bottom:calc(96px + env(safe-area-inset-bottom));width:min(52vw,220px);aspect-ratio:1/1.42;padding:0;touch-action:none;transform:rotate(5deg);transform-origin:20% 100%;transition:transform .25s;background:var(--bg);color:var(--ink);box-shadow:-2px 0 0 #fff8,3px 3px 0 #e5ded0,5px 5px 0 #a8a294,8px 12px 18px #000a;overflow:hidden;cursor:grab}
+#zine b{position:absolute;left:36px;top:12px;writing-mode:vertical-rl;font:400 54px/1 Plakat,Impact,sans-serif;white-space:nowrap}
+#zine i{position:absolute;left:104px;top:0;right:0;bottom:0;background:radial-gradient(circle at 50% 40%,#0000 0 17px,#111 18px 62px,#0000 63px),var(--hot)}#zine span{position:absolute;left:36px;bottom:12px;font:600 13px/1.2 var(--text)}
 
 /* ---- rechter Tisch: Magazin und Songtexte ---- */
 #rnote{position:absolute;left:30px;right:30px;top:calc(20px + env(safe-area-inset-top));margin:0;text-align:center;font:25px/1.2 var(--hand);color:#ffeccb;text-shadow:0 2px 4px #000a}
@@ -133,6 +139,32 @@ button{border:0;background:none;cursor:pointer;min-height:44px;touch-action:mani
 
 #hint{position:absolute;z-index:10;left:24px;right:24px;top:calc(18px + env(safe-area-inset-top));text-align:center;font:25px/1.2 var(--hand);color:#ffeccb;text-shadow:0 2px 4px #000a;pointer-events:none;transition:opacity .4s}
 #hint:empty{opacity:0}
+.nw{background:var(--bg);color:var(--ink);padding:22px 20px 34px;--sans:var(--text)}
+.nw h2{font:400 46px/1.13 Plakat,Impact,sans-serif;margin:0 0 12px;width:100%;flex:none;overflow-wrap:normal;hyphens:manual;-webkit-hyphens:manual}
+.nw p{margin:0 0 10px}.nw .tx{font:16px/1.42 var(--sans)}.nw .st{font:600 15px/1.35 var(--sans)}.nw .from{font:600 14px/1.2 var(--sans);margin-bottom:10px}
+.nw a{color:inherit;text-decoration:none}.nw .more{align-self:flex-start;flex:none;margin-top:auto;border:2px solid;padding:10px 14px;font:700 14px/1.2 var(--sans);min-height:42px}
+.nw .no{position:absolute;right:16px;bottom:10px;font:700 13px/1 var(--sans)}.nw .cr{font:13px/1.25 var(--sans);opacity:.8}.nw .ph,.nw .sqr{overflow:hidden;background:#0002;flex:none}.nw .ph img,.nw .sqr img{width:100%;height:100%;object-fit:cover;display:block}
+.nw button{font:inherit;color:inherit;text-align:left;flex:none}.sqr{aspect-ratio:1}
+.duo{background:var(--du)!important}.duo img{filter:grayscale(1) contrast(1.35);mix-blend-mode:multiply}
+.bw img{filter:grayscale(1) contrast(1.15)}
+.plakat{background:var(--hot);color:var(--oh)}.plakat .more{margin-top:auto}
+.foto{padding:0 0 30px}.foto .ph{height:50%}.foto .bx{position:relative;margin:-46px 18px 0 0;padding:16px 18px 0 20px;background:var(--bg);flex:1;display:flex;flex-direction:column}.foto>.cr,.schraeg>.cr{position:absolute;right:0;top:0;z-index:2;background:#000b;color:#fff;padding:5px 8px;opacity:1}
+.schraeg{padding-top:0}.schraeg .ph{position:absolute;left:0;right:0;top:0;height:45%;clip-path:polygon(0 0,100% 0,100% 78%,0 100%)}.schraeg .bx{position:relative;z-index:1;margin-top:38%;transform:rotate(-5deg);background:var(--bg);padding:14px 16px 4px;box-shadow:6px 6px 0 var(--hot)}.schraeg .bx h2{margin-bottom:8px}.schraeg .gap{height:40px;flex:none}
+.zeitung{background:#efeadd;color:#1a1a1a}.zeitung .kopf{font:700 25px/1.1 "Iowan Old Style",Georgia,serif;text-align:center;border-bottom:4px double;padding-bottom:8px;margin-bottom:8px}.zeitung h2{font-family:"Iowan Old Style",Georgia,serif;font-weight:700;line-height:1.08}.zeitung .ph{height:30%;margin-bottom:12px}.zeitung .tx{columns:2;column-gap:16px;font:15px/1.35 "Iowan Old Style",Georgia,serif;hyphens:auto;-webkit-hyphens:auto}
+.tippe{background:#f4eedf;color:#1f1b17}.tippe h2{font-family:Tippe,monospace;line-height:1.2}.tippe .tx{font-family:Tippe,monospace;line-height:1.5}.tippe .pola{align-self:center;width:82%;height:36%;border:9px solid #fff;border-bottom-width:26px;box-shadow:2px 5px 12px #0006;transform:rotate(var(--r));margin:4px 0 20px}
+.fax{background:repeating-linear-gradient(#f5f7ee 0 30px,#dbeed8 30px 60px);color:#14251a;padding-left:38px;padding-right:38px}.fax::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 13px 15px,#2a1a10 0 5px,#0000 6px) 0 0/100% 30px,radial-gradient(circle at calc(100% - 13px) 15px,#2a1a10 0 5px,#0000 6px) 0 0/100% 30px}.fax .no{right:32px}.fax h2{font-family:Bildschirm,monospace;line-height:1;text-transform:uppercase}.fax p,.fax .tx,.fax .from{font:20px/1.15 Bildschirm,monospace;position:relative}
+.rund{align-items:stretch}.rund .kreis{align-self:center;height:40%;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 10px var(--hot);margin:12px 0 28px}
+.zitat{background:var(--alt);color:var(--on)}.zitat .mark{font:400 170px/1.15 Plakat,Impact,sans-serif;height:92px;overflow:hidden;flex:none;opacity:.45}
+.ticker{background:var(--alt);color:var(--on)}.ticker a{display:block;border-top:3px solid;padding:11px 0}.ticker b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font:700 17px/1.25 var(--sans)}.ticker span{font:13px/1.3 var(--sans)}
+.charts button{display:grid;grid-template-columns:42px 1fr;gap:2px 10px;padding:0 0 9px;min-height:0;width:100%;position:relative;font:13px/1.2 var(--sans)}.charts .sqr{width:42px;grid-row:1/3}.charts button span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.charts button b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis}.charts i{height:5px;background:var(--hot);align-self:end;grid-column:2}
+.geburt a{display:grid;grid-template-columns:96px 1fr;gap:2px 14px;margin-bottom:16px;align-content:start}.geburt .ph{width:96px;height:112px;grid-row:1/3}.geburt b{font:400 21px/1.15 Plakat,Impact,sans-serif;align-self:end}.geburt a span{font:14px/1.35 var(--sans)}.geburt .cr{margin-top:auto}
+.neu .gr{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 14px}.neu button{padding:0;min-height:0;overflow:hidden;align-self:start}.neu button b,.neu button span{display:block;font:700 14px/1.25 var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.neu button span{font-weight:400}.neu .sqr{margin-bottom:4px}
+.wieder button{padding:0;align-self:center;width:58%;min-height:0;margin:4px 0 16px;box-shadow:10px 10px 0 var(--hot);transform:rotate(-2deg)}
+.raten .sqr{width:74%;align-self:center;margin-bottom:14px}.raten .sqr img{transition:transform .9s}.nw .opt{display:block;width:100%;border:2px solid;padding:9px 12px;margin-bottom:8px;font:600 15px/1.25 var(--sans);min-height:44px}.nw .opt.ok{background:var(--ink);color:var(--bg)}.nw .opt.no{opacity:.5}
+.warte{justify-content:center}.warte .seg{border-color:#111}.warte .seg.wait i{animation:seg2 1.2s infinite}@keyframes seg2{0%,100%{background:#1111}30%{background:#111}}
+.zc{padding:0}.zc .mast{position:relative;z-index:2;font-size:88px;line-height:1.08;text-align:center;padding:10px 0 0;white-space:nowrap}.zc .dat{position:relative;z-index:2;display:flex;justify-content:space-between;font:700 14px/1 var(--sans);padding:9px 16px;background:var(--ink);color:var(--bg)}.zc .big{position:relative;z-index:2;margin-top:auto;padding:14px 18px 16px}.zc ul{list-style:none;margin:8px 0 0;padding:0;font:600 15px/1.3 var(--sans)}.zc li{padding:5px 0;border-top:2px solid}
+.zc>.ph{position:absolute;inset:0}.z1 .mast{color:#fff;text-shadow:0 2px 14px #000c}.z1 .big{background:var(--bg)}.z2{background:var(--bg)}.z2 .mast{background:var(--hot);color:var(--oh)}.z3 .coll{position:absolute;left:0;right:0;top:24%;height:44%}.z3 .sqr{position:absolute;width:44%;box-shadow:0 5px 14px #0008}.z3{background:var(--bg)}.z3 .big{background:var(--hot);color:var(--oh)}.z4 .mast{color:#111}.z4 .big{background:var(--ink);color:var(--bg);margin:auto 22px 22px 0}
+
 #dim{position:absolute;inset:0;z-index:90000;background:#120804c7;opacity:0;pointer-events:none;transition:opacity .25s}
 #dim.on{opacity:1;pointer-events:auto}
 
@@ -143,6 +175,7 @@ button{border:0;background:none;cursor:pointer;min-height:44px;touch-action:mani
 <div id="world">
   <section class="desk" id="dk" aria-label="Plattenkiste">
     <p id="chint" role="status"></p>
+    <button id="zine" aria-label="Musikmagazin herausziehen"><b>SEITE B</b><i></i></button>
     <div id="box"><div class="back"></div><div id="recs"></div><div class="wall"><span>PLATTEN</span></div></div>
     <button id="ctag" hidden></button>
   </section>
@@ -281,7 +314,7 @@ const go=v=>{
   v=Math.max(-1,Math.min(2,v));if(v!==1&&autoH)down();view=v;clearTimeout(goH);const D=['dk','d0','d1','d2'].map($);D.forEach(d=>d.style.visibility='');
   $('world').style.transform=`translateX(${(1-v)*100}%)`;goH=setTimeout(()=>D.forEach((d,i)=>d.style.visibility=i===v+1?'':'hidden'),calm?0:650);
   $('left').hidden=v<0;$('mixb').hidden=v>=0;$('right').hidden=v===2;$('left').querySelector('span').textContent=['','Kiste','Computer','Platte'][v+1];$('right').querySelector('span').textContent=['Computer','Platte','Lesen',''][v+1];
-  if(v)$('q').blur();mode();
+  if(v)$('q').blur();if(v===-1)zdata().catch(()=>{});mode();
 };
 
 /* Nach jeder Geste rastet das Bild sauber ein */
@@ -668,9 +701,9 @@ const screen=()=>{
     if(issue)g.append(ln('> Magazin',()=>{go(2);setTimeout(()=>issue&&$('mini').click(),600)}));
     if(songs?.tracks.length)g.append(ln('> Songtexte',()=>{go(2);setTimeout(()=>songs&&$('sheets').click(),600)}));
     if(eds.length>1)g.append(ln('> Pressungen',sub('eds')));if(hits.length>1)g.append(ln('> Andere Treffer',sub('hits')));
-    if(shelf.length>1)g.append(ln('> Zuletzt gehört',sub('old')));g.append(ln('> Plattenkiste',()=>go(-1)));if(canTilt)g.append(ln(tiltOn?'> Neigung aus':'> Neigung an',tilt));
+    if(shelf.length>1)g.append(ln('> Zuletzt gehört',sub('old')));g.append(ln('> Plattenkiste',()=>go(-1)),ln('> Musiknews',()=>{go(-1);setTimeout(pullZine,650)}));if(canTilt)g.append(ln(tiltOn?'> Neigung aus':'> Neigung an',tilt));
     g.append(out('Spotify','https://open.spotify.com/search/'+q),out('Apple Music','https://music.apple.com/de/search?term='+q));add(g);
-  }else add(E('p','cur','Bereit. Was läuft gerade?'),ln('> Plattenkiste',()=>go(-1)),...(shelf.length?[E('p','','Zuletzt gehört:'),...shelf.slice(0,8).map(x=>ln('> '+name(x),()=>{hits=[];put(x)}))]:[]));
+  }else add(E('p','cur','Bereit. Was läuft gerade?'),ln('> Plattenkiste',()=>go(-1)),ln('> Musiknews',()=>{go(-1);setTimeout(pullZine,650)}),...(shelf.length?[E('p','','Zuletzt gehört:'),...shelf.slice(0,8).map(x=>ln('> '+name(x),()=>{hits=[];put(x)}))]:[]));
   m.replaceChildren(...L);
 };
 $('ask').onsubmit=async e=>{
@@ -933,6 +966,7 @@ const fillCrate=async force=>{
     const a=new Set(),alt=x=>+x.year<2000,of=g=>OLD.filter(x=>x.g===g);
     const want=[...pick(of('Rock').filter(alt),2,2,a),...pick(of('Rock').filter(x=>!alt(x)),2,2,a),...pick(of('Metal'),3,3,a),...pick(of('Indie'),3,3,a),...pick(OLD.filter(x=>!CORE.test(x.g)),3,1,a)];
     const[n,o]=await Promise.all([newest().catch(()=>[]),older(want).catch(()=>[])]);
+    if(n.length)save('neue',mixed(n).slice(0,40));
     const by=new Set(o.map(x=>x.artist)),uniq=mixed(n).filter(x=>!by.has(x.artist)&&by.add(x.artist)),cand=[...uniq.filter(x=>x.core).slice(0,NEWCORE+2),...uniq.filter(x=>!x.core).slice(0,2),...o];
     const ok=await Promise.all(cand.map(x=>fetchPic(cover(x.id,250)))),good=cand.filter((x,i)=>ok[i]),f=(neu,core)=>mixed(good.filter(x=>!!x.neu===neu&&!!x.core===core));
     const nc=f(true,true).slice(0,NEWCORE),no=f(true,false).slice(0,1),oc=f(false,true).slice(0,COREN-nc.length),oo=f(false,false).filter(x=>!no.some(y=>/pop/i.test(y.g))||x.g!=='Pop').slice(0,SIZE-COREN-no.length);
@@ -957,7 +991,7 @@ const cdraw=()=>crate.forEach(({e,s},i)=>{
 const cspin=()=>{if(!craf)craf=requestAnimationFrame(function t(){if(!cheld){const d=ct-cp;cp+=calm?d:d*.17;if(Math.abs(d)<.003)cp=ct}cdraw();const n=Math.max(0,Math.min(crate.length-1,Math.round(cp)));if(n!==cn)cnote();craf=cheld||cp!==ct?requestAnimationFrame(t):0})};
 const cnote=()=>{
   cn=Math.max(0,Math.min(crate.length-1,Math.round(cp)));const c=crate[cn]?.a,b=$('ctag');$('mixb').disabled=cbusy;$('mixb').textContent=cbusy?'Wird gemischt …':'Neu mischen';
-  b.hidden=!c;if(c){b.replaceChildren(E('strong','',c.title),E('span','',c.artist),E('small','',[c.year,c.g].filter(Boolean).join(', ')));if(!known.has('kiste'))b.append(E('small','tipp','Runterwischen blättert, antippen legt auf'))}
+  b.hidden=!c;if(c){b.replaceChildren(E('strong','',c.title),E('span','',c.artist),E('small','',[c.year,c.g].filter(Boolean).join(', ')));if(!known.has('kiste'))b.append(E('small','tipp','Runterwischen blättert, antippen legt auf'));else if(!known.has('zine'))b.append(E('small','tipp','Rechts steckt ein Musikmagazin. Zieh es raus'))}
   $('chint').textContent=c?'':cbusy?'Die Kiste wird gerade gefüllt …':'Die Kiste ist leer. Tipp auf „Neu mischen“';
 };
 const ctake=i=>{const c=crate[i];if(!c||c.go)return;done('kiste');c.go=1;c.e.style.transition='transform .4s ease-in,opacity .4s';c.e.style.transform='perspective(900px) translateY(-85%) rotateX(0)';c.e.style.opacity=0;
@@ -977,6 +1011,109 @@ const ctake=i=>{const c=crate[i];if(!c||c.go)return;done('kiste');c.go=1;c.e.sty
 $('ctag').onclick=()=>ctake(cn);$('mixb').onclick=()=>fillCrate(true);
 addEventListener('keydown',e=>{if(view!==-1||!$('read').hidden)return;const d=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;if(d){ct=Math.max(0,Math.min(crate.length-1,ct+d));cspin()}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-cTry>600000)fillCrate()});
+
+/* ---------- Musikmagazin „Seite B“: jedes Mal neu gewürfelt ---------- */
+const FEEDS=[['Metal Hammer','https://www.metal-hammer.de/feed/'],['Visions','https://www.visions.de/feed/'],['Musikexpress','https://www.musikexpress.de/feed/'],['Rolling Stone','https://www.rollingstone.de/feed/']];
+/* bg/ink Grundfarbe und Schrift, hot/oh Akzent mit Schrift darauf, alt/on dritte Fläche mit Schrift, du Farbe für Duotonbilder */
+const PAL=[{bg:'#ffd400',ink:'#111',hot:'#e4002b',oh:'#fff',alt:'#fff',on:'#d40028',du:'#ff4a5f'},{bg:'#d90429',ink:'#fff',hot:'#111',oh:'#fff',alt:'#ffe9d6',on:'#b80022',du:'#ff5468'},{bg:'#0b3d91',ink:'#fff',hot:'#ff6b35',oh:'#111',alt:'#dfe9ff',on:'#0b3d91',du:'#ff6b35'},{bg:'#f4efe6',ink:'#141414',hot:'#ff3d7f',oh:'#141414',alt:'#141414',on:'#ff7aa6',du:'#ff5b93'},{bg:'#101010',ink:'#f6f6f0',hot:'#c6ff00',oh:'#101010',alt:'#2b2b2b',on:'#c6ff00',du:'#c6ff00'},{bg:'#00614a',ink:'#fff8e7',hot:'#ffb000',oh:'#053b2e',alt:'#053b2e',on:'#ffb000',du:'#ffb000'},{bg:'#ff7a1a',ink:'#1a0d00',hot:'#3a0ca3',oh:'#fff',alt:'#fff3e2',on:'#3a0ca3',du:'#ff7a1a'}];
+const one=l=>l[Math.random()*l.length|0],strip=x=>new DOMParser().parseFromString((x||'').replace(/<br\s*\/?>|<\/p>/gi,' '),'text/html').body.textContent.replace(/\s+/g,' ').trim();
+const cut=(t,n)=>{if(t.length<=n)return t;const c=t.slice(0,n),p=Math.max(c.lastIndexOf('. '),c.lastIndexOf('! '),c.lastIndexOf('? '));return p>n*.5?c.slice(0,p+1):c.slice(0,c.lastIndexOf(' '))+' …'};
+const limit=(p,ms,d)=>Promise.race([p.catch(()=>d),wait(ms).then(()=>d)]);
+const feed=async([src,u])=>{
+  const d=await getJson('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(u));if(d.status!=='ok')throw 0;
+  return(d.items||[]).map(x=>{const cat=(x.categories||[]).join(' '),e=x.enclosure||{},im=[x.thumbnail,e.thumbnail,/image/.test(e.type||'')||/\.(jpe?g|png|webp)/i.test(e.link||'')?e.link:''].find(v=>/^https?:/.test(v||''));
+    return{src,title:strip(x.title),text:cut(strip(x.description).replace(/(Der Beitrag .*|Weiterlesen.*|\[?(…|\.\.\.)\]?\s*)$/i,'').trim(),420),link:/^https?:/.test(x.link||'')?x.link:u,t:Date.parse((x.pubDate||'').replace(' ','T')+'Z')||0,img:im?https(im):'',cat}})
+    .filter(x=>x.title&&!/anzeige|gewinnspiel|verlosung|sponsored|deal/i.test(x.cat+' '+x.title)&&(/musik|music|news|rock|metal|pop|indie|album|konzert/i.test(x.cat)||!/film|serie|\btv\b|politik|kino|streaming|gaming|royal|lifestyle|buch|bücher|netflix/i.test(x.cat)));
+};
+const births=async()=>{
+  const n=new Date(),d=await getJson(`https://de.wikipedia.org/api/rest_v1/feed/onthisday/births/${String(n.getMonth()+1).padStart(2,'0')}/${String(n.getDate()).padStart(2,'0')}`);
+  return(d.births||[]).filter(x=>/musiker|sänger|gitarrist|schlagzeug|bassist|rapper|songwriter|liedermacher|keyboarder|\bDJ/i.test(x.text+(x.pages?.[0]?.extract||''))&&!/oper|dirigent|klassisch|komponist|kirchenmusik|organist/i.test(x.text)).map(x=>{const p=x.pages?.[0]||{};return{name:p.titles?.normalized||p.normalizedtitle||x.text.split(',')[0],year:x.year,text:cut(strip(p.extract||x.text),130),img:p.thumbnail?.source||'',link:p.content_urls?.mobile?.page||'https://de.wikipedia.org/'}}).slice(0,24);
+};
+const hot=async()=>(await getJson('https://api.listenbrainz.org/1/stats/sitewide/release-groups?count=10&range=week')).payload.release_groups.map(x=>({id:x.release_group_mbid,title:x.release_group_name,artist:x.artist_name,artistId:x.artist_mbids?.[0],n:x.listen_count})).filter(x=>x.id);
+let zd=null,zt=0,zn=0,zbusy=false;const zSeen=new Set(load('newsGesehen',[]));
+/* Nachrichten höchstens alle 40 Minuten neu holen, sonst aus dem Speicher */
+const zdata=()=>{
+  if(zd&&Date.now()-zt<24e5)return zd;zt=Date.now();
+  return zd=(async()=>{
+    const old=load('news',null);let news=old&&Date.now()-old.t<24e5?old.l:null;
+    const more=Promise.all([limit(births(),8000,[]),limit(hot(),8000,[])]);
+    if(!news){const l=await Promise.all(FEEDS.map(f=>limit(feed(f),10000,[])));const one1=new Set();news=l.flat().sort((a,b)=>b.t-a.t).filter(x=>{const k=norm(x.title);return!one1.has(k)&&one1.add(k)});if(news.length)save('news',{t:Date.now(),l:news.slice(0,70)});else{news=old?.l||[];zt=0}}
+    const[b,c]=await more;return{news,births:b,hot:c};
+  })();
+};
+const again=async()=>{ /* ein älteres Album aus der Kiste wieder vorstellen */
+  const x=one(crate.map(c=>c.a).filter(a=>!a.neu));if(!x)return null;const rg=await mb(`release-group/${x.id}?inc=url-rels`,0),w=await wiki(await entity(rg.relations));return w?{a:x,w}:null;
+};
+const day=t=>t?new Date(t).toLocaleDateString('de-DE',{day:'numeric',month:'long'}):'';
+/* Schriftgröße suchen, bei der die Überschrift genau passt */
+const fitHead=(el,max,min,hgt)=>{let f=max;el.style.fontSize=f+'px';while(f>min&&(el.scrollWidth>el.clientWidth+1||el.offsetHeight>hgt)){f-=2;el.style.fontSize=f+'px'}};
+/* passt der Text nicht, wird der Anriss satzweise gekürzt, zuletzt die Überschrift verkleinert */
+const squeeze=p=>{
+  const more=p.querySelector('.more'),tx=[...p.querySelectorAll('.tx')].pop(),hd=p.querySelector('h2');if(!more)return;
+  const over=()=>{const a=p.getBoundingClientRect(),m=more.getBoundingClientRect(),t=tx?.getBoundingClientRect();return m.bottom>a.bottom-16||(t&&t.bottom>m.top-4)};
+  for(let k=0;k<40&&over();k++){if(tx&&tx.textContent.length>70)tx.textContent=cut(tx.textContent.replace(/ …$/,''),tx.textContent.length-22);else{const f=parseFloat(getComputedStyle(hd).fontSize);if(f<22)break;hd.style.fontSize=f-2+'px'}}
+};
+const makeZine=(D,re)=>{
+  sizePage();const lab=h('div',{style:`position:absolute;visibility:hidden;width:${PW}px;height:${PH}px;left:0;top:0`});document.body.append(lab);
+  const pals=mixed(PAL);let pi=0;const main=pals[0],out=[];
+  const page=(cls,p=pals[pi++%pals.length])=>{const e=E('div','pg nw '+cls);for(const k in p)e.style.setProperty('--'+k,p[k]);lab.replaceChildren(e);return e};
+  const link=n=>h('a',{className:'more',href:n.link,target:'_blank',rel:'noopener',textContent:'Weiterlesen bei '+n.src}),img=(n,c='')=>{const d=E('div','ph '+c);d.append(later(n.img));return d},from=n=>E('p','from',[n.src,day(n.t)].filter(Boolean).join(', ')),txt=(n,m=420)=>E('p','tx',cut(n.text,m));
+  const head=(n,max,hgt,p,par=p)=>{const t=E('h2','',n.title);t.lang='de';par.append(t);p._f=()=>fitHead(t,max,20,hgt);return t};
+  const LAY={
+    plakat(n){const p=page('plakat');p.append(from(n));head(n,92,PH*.56,p);p.append(txt(n,260),link(n));return p},
+    foto(n){const p=page('foto'),b=E('div','bx');p.append(img(n));head(n,46,PH*.26,p,b);b.append(txt(n,230),link(n));p.append(b,E('small','cr','Bild: '+n.src));return p},
+    schraeg(n){const p=page('schraeg'),b=E('div','bx');p.append(img(n,'duo'),b);head(n,50,PH*.3,p,b);p.append(E('div','gap'),txt(n,210),link(n),E('small','cr','Bild: '+n.src));return p},
+    zeitung(n){const p=page('zeitung',{});p.append(E('div','kopf','Seite B am Abend'),from(n));head(n,44,PH*.27,p);p.append(img(n,'bw'),Object.assign(txt(n,330),{lang:'de'}),link(n));return p},
+    tippe(n){const p=page('tippe',{}),f=img(n,'pola');f.style.setProperty('--r',(Math.random()*8-4)+'deg');p.append(f);head(n,31,PH*.25,p);p.append(txt(n,250),link(n));return p},
+    fax(n){const p=page('fax',{});p.append(E('p','','*** Eilmeldung ***'),from(n));head(n,52,PH*.42,p);p.append(txt(n,330),E('p','','*** Ende ***'),link(n));return p},
+    rund(n){const p=page('rund');p.append(img(n,'kreis'));head(n,44,PH*.28,p);p.append(txt(n,190),link(n));return p},
+    zitat(n){const p=page('zitat'),q=n.title.match(/[„“"»](.{14,}?)[“”"«]/),m=E('div','mark','“');p.append(m);const t=E('h2','',q[1]);t.lang='de';p.append(t);p._f=()=>fitHead(t,64,24,PH*.46);p.append(E('p','tx st',n.title),txt(n,150),link(n));return p}
+  };
+  const art=n=>{const q=/[„“"»](.{14,}?)[“”"«]/.test(n.title),can=[...(n.img?['foto','schraeg','zeitung','tippe','rund']:['plakat','fax']),...(q?['zitat','zitat']:[]),...(n.title.length<75?['plakat']:[])];
+    const k=can.sort((a,b)=>(used[a]||0)-(used[b]||0)||Math.random()-.5)[0];used[k]=(used[k]||0)+1;return LAY[k](n)},used={};
+  const tap=(a,...k)=>h('button',{onclick(){shut();hits=[];go(0);put({id:a.id,title:a.title,artist:a.artist,artistId:a.artistId,year:a.year||''})}},...k);
+  const cv=(a,s=250)=>{const d=E('div','sqr');d.append(later(cover(a.id,s),a.title));return d};
+  const EX={
+    ticker(){const l=pool.splice(0,5);if(l.length<3)return;const p=page('ticker');p.append(E('h2','',one(['Kurz und laut','Schnelldurchlauf','Was noch war','Zwischenrufe'])));for(const n of l)p.append(h('a',{href:n.link,target:'_blank',rel:'noopener'},E('b','',n.title),E('span','',[n.src,day(n.t)].filter(Boolean).join(', '))));return p},
+    charts(){if(D.hot.length<5)return;const p=page('charts'),mx=D.hot[0].n||1;p.append(E('h2','',one(['Dreht sich gerade','Die lautesten Platten','Meistgehört'])),E('p','st','Die meistgehörten Alben der Woche auf ListenBrainz'));D.hot.slice(0,Math.floor((PH-175)/56)).forEach((a,i)=>{const b=E('i');b.style.width=a.n/mx*100+'%';p.append(tap(a,cv(a),E('span','',''),b));p.lastChild.children[1].append(E('b','',`${i+1}. ${a.title}`),a.artist)});return p},
+    geburt(){const l=mixed(D.births.filter(x=>x.img)).slice(0,3);if(l.length<2)return;const p=page('geburt');p.append(E('h2','',one(['Heute Geburtstag','Kerzen an','Geboren am heutigen Tag'])));for(const b of l){const d=E('div','ph');d.append(later(b.img,b.name));p.append(h('a',{href:b.link,target:'_blank',rel:'noopener'},d,E('b','',`${b.name}, ${b.year}`),E('span','',b.text)))}p.append(E('small','cr','Texte und Bilder: Wikipedia, CC BY-SA, Bildautoren im Artikel'));return p},
+    neu(){const k=new Map();for(const a of[...load('neue',[]),...crate.map(c=>c.a).filter(a=>a.neu)])k.set(a.id,a);const l=mixed([...k.values()]).slice(0,4);if(l.length<3)return;const p=page('neu'),g=E('div','gr'),rows=Math.ceil(l.length/2);g.style.gridTemplateColumns=`repeat(2,${Math.floor(Math.min((PW-54)/2,(PH-165)/rows-54))}px)`;p.append(E('h2','',one(['Frisch gepresst','Neu im Laden','Noch warm'])),E('p','st','Antippen legt das Album auf den Tisch'));for(const a of l)g.append(tap(a,cv(a),E('b','',a.title),E('span','',a.artist)));p.append(g);return p},
+    wieder(){if(!re)return;const p=page('wieder');p.append(E('p','from',re.a.year?one(['Zeitreise ins Jahr ','Wiedergehört, Jahrgang ','Aus der Kiste gezogen, Jahrgang '])+re.a.year:'Wiedergehört'),tap(re.a,cv(re.a,500)));const t=E('h2','',`${re.a.artist}: ${re.a.title}`);p.append(t);p._f=()=>fitHead(t,40,20,PH*.17);p.append(E('p','tx',cut(blocks(re.w,1500).filter(b=>b.k==='p').map(b=>b.t).join(' '),330)),h('a',{className:'more',href:re.w.url,target:'_blank',rel:'noopener',textContent:'Wikipedia, CC BY-SA'}));return p},
+    raten(){const c=mixed(crate.map(c=>c.a)).slice(0,3);if(c.length<3)return;const a=one(c),p=page('raten'),z=cv(a,1200),i=z.firstChild,res=E('p','st','Welches Cover aus der Kiste ist das?');i.style.transformOrigin=`${25+Math.random()*50}% ${25+Math.random()*50}%`;i.style.transform='scale(3.6)';p.append(E('h2','',one(['Cover-Rätsel','Ganz nah dran','Erkannt?'])),z,res);
+      const bs=c.map(x=>h('button',{className:'opt',onclick(){bs.forEach((b,k)=>{b.disabled=true;b.classList.add(c[k]===a?'ok':'no')});i.style.transform='none';res.textContent=x===a?'Richtig!':`Leider nein, es ist ${a.title}.`}},`${x.artist}: ${x.title}`));p.append(...bs);return p}
+  };
+  /* Auswahl: noch nicht Gelesenes zuerst, mit etwas Zufall; Metal, Rock und Indie bevorzugt */
+  const pool=D.news.map(n=>({n,s:(zSeen.has(n.link)?-60:0)+(/metal hammer|visions/i.test(n.src)?10:0)+(n.img?6:0)-(Date.now()-n.t)/36e5*.4+Math.random()*30})).sort((a,b)=>b.s-a.s).map(x=>x.n);
+  const lead=pool.findIndex(n=>n.img),top=pool.length?pool.splice(Math.max(0,lead),1)[0]:null,arts=pool.splice(0,4+(Math.random()*3|0));
+  const body=[...mixed(['charts','geburt','neu','wieder','raten']).slice(0,4).map(k=>()=>EX[k]()),()=>EX.ticker()],seq=[];
+  const mixb=mixed(body);if(top)seq.push(()=>art(top));arts.forEach((n,i)=>{seq.push(()=>art(n));if(mixb.length&&(i%2===0||mixb.length>arts.length-i))seq.push(mixb.pop())});seq.push(...mixb);
+  const P=seq.map(f=>{const p=f();if(p){p._f?.();squeeze(p)}return p}).filter(Boolean);
+  /* Titelseite: vier Bauarten */
+  const c=page('zc z'+one(top?.img?[1,1,2,3,4]:[2,3]),main),k=c.className.slice(-1),fonts=['Plakat,Impact,sans-serif','Tippe,monospace','Bildschirm,monospace','"Iowan Old Style",Georgia,serif'];
+  const mast=E('div','mast','SEITE B'),dat=E('div','dat');mast.style.fontFamily=one(fonts);const now=new Date();dat.append(E('span','',now.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})),E('span','',`Nr. ${++zn+load('hefte',0)}`));
+  if((k==='1'||k==='4')&&top)c.append(img(top,k==='4'?'duo':''));
+  if(k==='3'){const g=E('div','coll');mixed(crate.map(x=>x.a)).slice(0,5).forEach((a,i)=>{const d=cv(a,500);d.style.cssText=`left:${[4,46,22,-6,55][i]}%;top:${[2,8,36,58,60][i]}%;transform:rotate(${Math.random()*24-12}deg)`;g.append(d)});c.append(g)}
+  c.append(mast,dat);fitHead(mast,88,40,140);const big=E('div','big'),t=E('h2','',top?top.title:one(['Alles auf Vinyl','Leg auf!']));t.lang='de';big.append(t);
+  const ul=E('ul');arts.slice(0,3).forEach(n=>ul.append(E('li','',cut(n.title,58))));big.append(ul);if(top&&(k==='1'||k==='4'))big.append(E('small','cr','Bild: '+top.src));c.append(big);fitHead(t,k==='2'?78:46,22,PH*(k==='2'?.5:.27));
+  const im=page('imp',pals[1]);im.append(E('h2','','Impressum'),E('p','tx','„Seite B“ würfelt sich bei jedem Herausziehen neu zusammen: andere Meldungen, andere Farben, andere Seiten.'),E('p','tx','Meldungen: '+([...new Set(D.news.map(n=>n.src))].join(', ')||'heute keine erreichbar')+'. Anrisse und Bilder stammen aus deren RSS-Feeds, die ganzen Artikel stehen dort. Zahlen: ListenBrainz. Albumdaten: MusicBrainz. Cover: Cover Art Archive. Geburtstage und Albumtexte: Wikipedia.'),h('button',{className:'opt',onclick(){shut();setTimeout(pullZine,150)}},'Nächste Ausgabe'));
+  const all=[c,...P,im];all.slice(1).forEach((p,i)=>p.append(E('span','no',String(i+2))));
+  [top,...arts].filter(Boolean).forEach(n=>zSeen.add(n.link));save('newsGesehen',[...zSeen].slice(-150));save('hefte',zn+load('hefte',0));zn=0;
+  lab.remove();return all;
+};
+const pullZine=async()=>{
+  if(zbusy)return;zbusy=true;done('zine');cnote();
+  const w=E('div','pg nw warte');w.style.setProperty('--bg','#ffd400');w.style.setProperty('--ink','#111');w.append(E('h2','','Druckt noch …'),bar());open([w],'w');
+  const z=$('zine');z.style.transform='';
+  const[D,re]=await Promise.all([zdata(),limit(again(),5000,null)]);zbusy=false;if($('read').hidden||book[0]!==w)return;
+  open(makeZine(D,re),'z'+Date.now());
+};
+{
+  const z=$('zine');let s=null;const col=one(PAL);z.style.setProperty('--bg',col.bg);z.style.setProperty('--ink',col.ink);z.style.setProperty('--hot',col.hot);
+  z.addEventListener('pointerdown',e=>{if(!e.isPrimary)return;s={x:e.clientX,y:e.clientY};z.setPointerCapture(e.pointerId);z.style.transition='none'});
+  z.addEventListener('pointermove',e=>{if(!s)return;z.style.transform=`translate(${Math.max(-W*.6,e.clientX-s.x)}px,${e.clientY-s.y}px) rotate(${5-Math.min(5,Math.hypot(e.clientX-s.x,e.clientY-s.y)/25)}deg)`;z.style.zIndex=70});
+  const end=e=>{if(!s)return;const d=Math.hypot(e.clientX-s.x,e.clientY-s.y);s=null;z.style.transition='';z.style.transform='';z.style.zIndex='';if(e.type==='pointerup'&&(d<9||d>55)){z.dataset.did=1;pullZine()}};
+  z.addEventListener('pointerup',end);z.addEventListener('pointercancel',end);z.onclick=e=>{if(!e.detail)pullZine()};
+}
 
 /* ---------- Von allein: nimmt alle 12 Sekunden etwas Neues in die Hand ---------- */
 let autoH=0,ai=0;
