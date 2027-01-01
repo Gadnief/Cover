@@ -837,41 +837,110 @@ Fontaines D.C.|Skinty Fia|2022|Punk
 Rosalía|MOTOMAMI|2022|Pop
 Sault|Untitled (Black Is)|2020|Soul
 Deafheaven|Sunbather|2013|Metal
+Black Sabbath|Master of Reality|1971|Metal
+Judas Priest|British Steel|1980|Metal
+Dio|Holy Diver|1983|Metal
+Slayer|Reign in Blood|1986|Metal
+Megadeth|Rust in Peace|1990|Metal
+Anthrax|Among the Living|1987|Metal
+Pantera|Vulgar Display of Power|1992|Metal
+Sepultura|Roots|1996|Metal
+Helloween|Keeper of the Seven Keys, Part II|1988|Metal
+Blind Guardian|Nightfall in Middle-Earth|1998|Metal
+Kreator|Coma of Souls|1990|Metal
+Death|Symbolic|1995|Metal
+Emperor|In the Nightside Eclipse|1994|Metal
+Type O Negative|October Rust|1996|Metal
+Tool|Lateralus|2001|Metal
+System of a Down|Toxicity|2001|Metal
+Opeth|Blackwater Park|2001|Metal
+Rammstein|Mutter|2001|Metal
+Mastodon|Leviathan|2004|Metal
+Gojira|From Mars to Sirius|2005|Metal
+Baroness|Yellow & Green|2012|Metal
+Ghost|Meliora|2015|Metal
+Power Trip|Nightmare Logic|2017|Metal
+Blood Incantation|Absolute Elsewhere|2024|Metal
+The Smiths|The Queen Is Dead|1986|Indie
+The Stone Roses|The Stone Roses|1989|Indie
+Dinosaur Jr.|You’re Living All Over Me|1987|Indie
+Slowdive|Souvlaki|1993|Indie
+Pavement|Crooked Rain, Crooked Rain|1994|Indie
+Blur|Parklife|1994|Indie
+Pulp|Different Class|1995|Indie
+Built to Spill|Perfect From Now On|1997|Indie
+Neutral Milk Hotel|In the Aeroplane Over the Sea|1998|Indie
+The Notwist|Neon Golden|2002|Indie
+Interpol|Turn On the Bright Lights|2002|Indie
+Yeah Yeah Yeahs|Fever to Tell|2003|Indie
+Franz Ferdinand|Franz Ferdinand|2004|Indie
+Bloc Party|Silent Alarm|2005|Indie
+The National|Boxer|2007|Indie
+Beach House|Teen Dream|2010|Indie
+The War on Drugs|Lost in the Dream|2014|Indie
+Courtney Barnett|Sometimes I Sit and Think, and Sometimes I Just Sit|2015|Indie
+Car Seat Headrest|Teens of Denial|2016|Indie
+Big Thief|U.F.O.F.|2019|Indie
+Black Country, New Road|Ants From Up There|2022|Indie
+Wet Leg|Wet Leg|2022|Indie
+The Who|Who’s Next|1971|Rock
+Deep Purple|Machine Head|1972|Rock
+The Stooges|Fun House|1970|Rock
+Pearl Jam|Ten|1991|Rock
+Soundgarden|Superunknown|1994|Rock
+Alice in Chains|Dirt|1992|Rock
+Rage Against the Machine|Rage Against the Machine|1992|Rock
+Queens of the Stone Age|Songs for the Deaf|2002|Rock
+Idles|Joy as an Act of Resistance|2018|Rock
+King Gizzard & The Lizard Wizard|Nonagon Infinity|2016|Rock
 Tyler, the Creator|IGOR|2019|Hip-Hop`.split('\n').map(l=>{const[artist,title,year,g]=l.split('|');return{artist,title,year,g}});
 const NOPE=/classical|klassi[kc]|baroque|barock|opera\b|oper\b|orchestral|chamber music|symphon|choral|audiobook|hörbuch|hörspiel|spoken|audio drama/i;
 const norm=t=>(t||'').normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'');
 const mixed=l=>{l=[...l];for(let i=l.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[l[i],l[j]]=[l[j],l[i]]}return l};
 let crate=[],cp=0,cv=0,craf=0,cbusy=false,cTry=0;const cSeen=new Set(load('kisteGesehen',[]));
-/* je Richtung eine Platte, bei Rock und Pop bis zu zwei; kein Künstler doppelt */
-const pick=(l,n)=>{const g={},a=new Set(),out=[],pool=mixed(l),fresh=[...pool.filter(x=>!cSeen.has(norm(x.artist+x.title))),...pool.filter(x=>cSeen.has(norm(x.artist+x.title)))];
-  for(const x of fresh)if(out.length<n&&(g[x.g]||0)<(/^(Rock|Pop)$/.test(x.g)?2:1)&&!a.has(x.artist)){g[x.g]=(g[x.g]||0)+1;a.add(x.artist);out.push(x)}return out};
+/* Schwerpunkt der Kiste. Hier lässt sich die Mischung verstellen */
+const CORE=/^(Rock|Metal|Indie)$/,SIZE=13,COREN=10,NEWCORE=4;
+const key=x=>norm(x.artist+x.title);
+/* zieht n Platten, je Richtung höchstens cap, kein Künstler doppelt, lange nicht Gesehenes zuerst */
+const pick=(l,n,cap,a)=>{const g={},out=[],pool=mixed(l);for(const x of[...pool.filter(x=>!cSeen.has(key(x))),...pool.filter(x=>cSeen.has(key(x)))])if(out.length<n&&(g[x.g]||0)<cap&&!a.has(x.artist)){g[x.g]=(g[x.g]||0)+1;a.add(x.artist);out.push(x)}return out};
+/* Neue Alben: überwiegen bei den Schlagworten Rock, Metal, Indie und Verwandtes? */
+const isCore=g=>{let c=0,o=0;for(const t of g.tags||[]){const n=Math.max(1,t.count||1);/r&b|hip.?hop|rap|dance|k-pop|electro/i.test(t.name)?o+=n:/rock|metal|indie|punk|shoegaze|grunge|hardcore|emo\b|doom|sludge|alternative/i.test(t.name)?c+=n:/pop|soul|jazz|techno|house|trap|country|folk|latin|ambient/i.test(t.name)&&(o+=n)}return c>0&&c>=o};
 const rgs=async q=>(await mb('release-group?limit=100&query='+encodeURIComponent(q),0))['release-groups']||[];
 const tagsOf=g=>(g.tags||[]).map(t=>t.name).join(' ');
 const newest=async()=>{
-  const d=await getJson('https://api.listenbrainz.org/1/stats/sitewide/release-groups?count=100&range=month'),ids=[...new Set((d.payload?.release_groups||[]).map(x=>x.release_group_mbid).filter(Boolean))].slice(0,90);
-  if(!ids.length)return[];const ago=new Date();ago.setMonth(ago.getMonth()-12);const from=ago.toISOString().slice(0,10),now=new Date().toISOString().slice(0,10);
-  return(await rgs(`rgid:(${ids.join(' OR ')})`)).filter(g=>{const f=g['first-release-date']||'';return f.length>=7&&f>=from.slice(0,f.length)&&f<=now&&g['primary-type']==='Album'&&!g['secondary-types']?.length&&!NOPE.test(tagsOf(g))}).map(g=>({...album(g),neu:true,g:[...(g.tags||[])].sort((a,b)=>b.count-a.count)[0]?.name||''}));
+  const ago=new Date();ago.setMonth(ago.getMonth()-12);const from=ago.toISOString().slice(0,10),now=new Date().toISOString().slice(0,10),out=[];
+  /* die 300 meistgehörten Alben des Monats, in drei Schritten, bis genug Passendes dabei ist */
+  for(let k=0;k<3&&out.filter(x=>x.core).length<9;k++){
+    try{
+      const d=await getJson(`https://api.listenbrainz.org/1/stats/sitewide/release-groups?count=100&offset=${k*100}&range=month`),ids=[...new Set((d.payload?.release_groups||[]).map(x=>x.release_group_mbid).filter(Boolean))];if(!ids.length)break;
+      for(const g of await rgs(`rgid:(${ids.join(' OR ')})`)){const f=g['first-release-date']||'';
+        if(f.length>=7&&f>=from.slice(0,f.length)&&f<=now&&g['primary-type']==='Album'&&!g['secondary-types']?.length&&!NOPE.test(tagsOf(g)))out.push({...album(g),neu:true,core:isCore(g),g:[...(g.tags||[])].sort((a,b)=>b.count-a.count)[0]?.name||''})}
+    }catch{break}
+  }
+  return out;
 };
 const older=async l=>{
   const esc=t=>t.replace(/["\\]/g,' '),gs=await rgs(l.map(x=>`(releasegroup:"${esc(x.title)}" AND artist:"${esc(x.artist)}")`).join(' OR '));
   return l.map(x=>{const t=norm(x.title),c=gs.filter(g=>norm(g.title)===t||norm(g.title).startsWith(t)||t.startsWith(norm(g.title))&&norm(g.title).length>3).filter(g=>{const a=norm(credit(g['artist-credit'])),b=norm(x.artist);return a.includes(b)||b.includes(a)})
     .map(g=>({g,s:(g['primary-type']==='Album'?4:0)-(g['secondary-types']?.length?2:0)+((g['first-release-date']||'').slice(0,4)===x.year?5:0)+(norm(g.title)===t?2:0)})).sort((p,q)=>q.s-p.s)[0];
-    return c&&{...album(c.g),year:x.year,g:x.g}}).filter(Boolean);
+    return c&&{...album(c.g),year:x.year,g:x.g,core:CORE.test(x.g)}}).filter(Boolean);
 };
 const fillCrate=async force=>{
-  const day=new Date().toLocaleDateString('sv'),old=load('kiste',null);
+  const day=new Date().toLocaleDateString('sv'),old=load('kiste2',null);
   if(!force&&old?.day===day&&old.list?.length>5){if(!crate.length)setCrate(old.list);return}
   if(cbusy)return;cbusy=true;cTry=Date.now();cnote();
   try{
-    const RP=x=>/^(Rock|Pop)$/.test(x.g),alt=OLD.filter(x=>+x.year<2000),a0=[...pick(alt.filter(x=>x.g==='Rock'),1),...pick(alt.filter(x=>x.g==='Pop'),1)],a=[...a0,...pick(alt.filter(x=>!RP(x)),4)],names=new Set(a.map(x=>x.artist)),b=pick(OLD.filter(x=>+x.year>=2000&&!names.has(x.artist)),4);
-    const[n,o]=await Promise.all([newest().catch(()=>[]),older([...a,...b]).catch(()=>[])]);
-    const by=new Set(o.map(x=>x.artist)),neu=[];for(const x of mixed(n))if(neu.length<6&&!by.has(x.artist)){by.add(x.artist);neu.push(x)}
-    const all=[...neu,...o],ok=await Promise.all(all.map(x=>fetchPic(cover(x.id,250)))),good=all.filter((x,i)=>ok[i]);
-    /* mischen, aber so, dass sich Neues und Altes abwechseln */
-    const N=mixed(good.filter(x=>x.neu)).slice(0,5),A=mixed(good.filter(x=>!x.neu)).slice(0,8),list=[];
-    while(N.length||A.length){if(A.length)list.push(A.shift());if(N.length)list.push(N.shift())}
+    const a=new Set(),alt=x=>+x.year<2000,of=g=>OLD.filter(x=>x.g===g);
+    const want=[...pick(of('Rock').filter(alt),2,2,a),...pick(of('Rock').filter(x=>!alt(x)),2,2,a),...pick(of('Metal'),3,3,a),...pick(of('Indie'),3,3,a),...pick(OLD.filter(x=>!CORE.test(x.g)),3,1,a)];
+    const[n,o]=await Promise.all([newest().catch(()=>[]),older(want).catch(()=>[])]);
+    const by=new Set(o.map(x=>x.artist)),uniq=mixed(n).filter(x=>!by.has(x.artist)&&by.add(x.artist)),cand=[...uniq.filter(x=>x.core).slice(0,NEWCORE+2),...uniq.filter(x=>!x.core).slice(0,2),...o];
+    const ok=await Promise.all(cand.map(x=>fetchPic(cover(x.id,250)))),good=cand.filter((x,i)=>ok[i]),f=(neu,core)=>mixed(good.filter(x=>!!x.neu===neu&&!!x.core===core));
+    const nc=f(true,true).slice(0,NEWCORE),no=f(true,false).slice(0,1),oc=f(false,true).slice(0,COREN-nc.length),oo=f(false,false).filter(x=>!no.some(y=>/pop/i.test(y.g))||x.g!=='Pop').slice(0,SIZE-COREN-no.length);
+    /* Neues gleichmäßig zwischen Altes verteilen */
+    const N=mixed([...nc,...no]),A=mixed([...oc,...oo]),list=[],step=N.length?Math.max(1,Math.round(A.length/N.length)):99;
+    while(N.length||A.length){list.push(...A.splice(0,step));if(N.length)list.push(N.shift())}
     if(!list.length)throw 0;
-    list.forEach(x=>cSeen.add(norm(x.artist+x.title)));save('kisteGesehen',[...cSeen].slice(-90));save('kiste',{day:n.length?day:'',list});setCrate(list);
+    list.forEach(x=>cSeen.add(norm(x.artist+x.title)));save('kisteGesehen',[...cSeen].slice(-90));save('kiste2',{day:n.length?day:'',list});setCrate(list);
   }catch{if(old?.list?.length&&!crate.length)setCrate(old.list)}
   cbusy=false;cnote();
 };
