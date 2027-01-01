@@ -50,7 +50,7 @@ button{border:0;background:none;cursor:pointer;min-height:44px;touch-action:mani
 
 #world{position:fixed;inset:0;transition:transform .6s cubic-bezier(.5,.05,.2,1)}
 .desk{position:absolute;inset:0;overflow:hidden;background:#6b3f25 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='1200'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.09 .004' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .13 0 0 0 0 .06 0 0 0 0 .03 1.7 0 0 0 -.55'/%3E%3C/filter%3E%3Crect width='600' height='1200' fill='%237d4b2c'/%3E%3Crect width='600' height='1200' filter='url(%23f)'/%3E%3Cpath d='M199 0v1200M399 0v1200M599 0v1200' stroke='%23341a0d' stroke-width='2' opacity='.6'/%3E%3C/svg%3E")}
-#d0{left:-100%;right:100%;background-position:100vw 0}#d2{left:100%;right:-100%;background-position:-100vw 0}
+#dk{left:-200%;right:200%;background-position:200vw 0;touch-action:none;user-select:none;-webkit-user-select:none}#d0{left:-100%;right:100%;background-position:100vw 0}#d2{left:100%;right:-100%;background-position:-100vw 0}
 .tape{background:var(--tape);color:var(--ink);font:20px/1.1 var(--hand);padding:6px 16px;box-shadow:1px 3px 6px #0008;min-height:46px}
 #nav,#hand,#rbar{position:fixed;z-index:12;left:14px;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;gap:10px;pointer-events:none}
 #nav>*,#hand>*,#rbar>*{pointer-events:auto}#hand{justify-content:center}
@@ -81,6 +81,21 @@ button{border:0;background:none;cursor:pointer;min-height:44px;touch-action:mani
 .foot{height:15px;margin:0 9%;background:linear-gradient(#8b7d5b,#b3a47e);border-radius:0 0 6px 6px}
 #keys{margin:12px -1% 0;padding:10px 10px 13px;border-radius:9px;background:linear-gradient(#ded2b3,#bbad87);box-shadow:inset 0 2px 0 #fff9,0 5px 0 #8b7d5b;display:grid;gap:5px}
 #keys div{display:flex;gap:4px;justify-content:center}#keys i{flex:1;height:clamp(15px,2.5vh,24px);border-radius:4px;background:#f2ead3;box-shadow:0 3px 0 #a19370,inset 0 1px 0 #fff}#keys .d{background:#9c8f70;box-shadow:0 3px 0 #6c6145}#keys .r{background:var(--red);box-shadow:0 3px 0 #8d2717}#keys .sp{flex:0 1 54%}#keys .dn{transform:translateY(3px);box-shadow:none}
+
+/* ---- ganz links: Plattenkiste ---- */
+#chint{position:absolute;left:24px;right:24px;top:calc(18px + env(safe-area-inset-top));margin:0;text-align:center;font:25px/1.2 var(--hand);color:#ffeccb;text-shadow:0 2px 4px #000a}
+#box{--c:min(76vw,42vh,380px);position:absolute;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));width:calc(var(--c) + 44px);height:calc(var(--c) + 150px);transform:translateX(-50%)}
+#box .back{position:absolute;left:14px;right:14px;bottom:30px;height:150px;background:linear-gradient(#5d3a1b,#2b170a);clip-path:polygon(7% 0,93% 0,100% 100%,0 100%)}
+#recs{position:absolute;left:22px;right:22px;bottom:92px;height:var(--c)}
+.rec{position:absolute;inset:0;transform-origin:50% 100%;background:#2a201a;box-shadow:0 -1px 0 #fff3,0 2px 9px #000a}
+.rec img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}.rec i{position:absolute;inset:0;background:#140903;pointer-events:none}
+.rec b{position:absolute;right:10px;top:10px;width:54px;height:54px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:400 19px/1 Plakat,Impact,sans-serif;transform:rotate(12deg);box-shadow:0 2px 4px #0007}
+#box .wall{position:absolute;left:0;right:0;bottom:0;height:142px;z-index:60;border-radius:5px;background:repeating-linear-gradient(#0000 0 43px,#3a1f0c 43px 47px),repeating-linear-gradient(91deg,#0000 0 17px,#7a45171f 17px 19px,#0000 19px 31px,#fff2d014 31px 33px),linear-gradient(#d9a566,#b67d40);box-shadow:0 12px 20px #000a,inset 0 2px 0 #ffe0ad}
+#box .wall::before,#box .wall::after{content:"";position:absolute;top:0;bottom:0;width:24px;background:radial-gradient(circle at 12px 21px,#4a4a4a 0 3px,#0000 4px),radial-gradient(circle at 12px 68px,#4a4a4a 0 3px,#0000 4px),radial-gradient(circle at 12px 115px,#4a4a4a 0 3px,#0000 4px),linear-gradient(90deg,#c08847,#a66f34);box-shadow:0 0 3px #0007}#box .wall::before{left:0;border-radius:5px 0 0 5px}#box .wall::after{right:0;border-radius:0 5px 5px 0}
+#box .wall span{position:absolute;inset:0;display:grid;place-items:center;font:400 62px/1 Plakat,Impact,sans-serif;letter-spacing:.06em;color:#4a260ed9;text-shadow:0 1px 0 #ffdca655}
+#ctag{position:absolute;left:50%;top:calc(18px + env(safe-area-inset-top));width:min(78vw,350px);transform:translateX(-50%) rotate(-1.2deg);background:var(--paper);box-shadow:2px 5px 12px #0009;padding:12px 16px 10px;text-align:center;font:18px/1.2 var(--hand)}
+#ctag strong{font:400 23px/1.15 Plakat,Impact,sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}#ctag span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:3px 0 2px}#ctag small{font:13px/1.2 var(--text);display:block}#ctag .tipp{margin-top:7px;padding-top:7px;border-top:1px dashed #b5aa94}
+#mixb{transform:rotate(-1.5deg)}#mixb:disabled{opacity:.75}
 
 /* ---- rechter Tisch: Magazin und Songtexte ---- */
 #rnote{position:absolute;left:30px;right:30px;top:calc(20px + env(safe-area-inset-top));margin:0;text-align:center;font:25px/1.2 var(--hand);color:#ffeccb;text-shadow:0 2px 4px #000a}
@@ -126,6 +141,11 @@ button{border:0;background:none;cursor:pointer;min-height:44px;touch-action:mani
 </head>
 <body>
 <div id="world">
+  <section class="desk" id="dk" aria-label="Plattenkiste">
+    <p id="chint" role="status"></p>
+    <div id="box"><div class="back"></div><div id="recs"></div><div class="wall"><span>PLATTEN</span></div></div>
+    <button id="ctag" hidden></button>
+  </section>
   <section class="desk" id="d0" aria-label="Computer">
     <div id="comp">
       <div class="case">
@@ -151,7 +171,7 @@ button{border:0;background:none;cursor:pointer;min-height:44px;touch-action:mani
     <button id="sheets" aria-label="Songtexte lesen" hidden><span class="clip"></span><div id="slist"></div></button>
   </section>
 </div>
-<nav id="nav"><button class="tape" id="left"><svg viewBox="0 0 30 20"><path d="M28 11C20 8 12 9 3 10M10 3 2 10l8 7"/></svg> <span></span></button><button class="tape" id="right"><span></span> <svg viewBox="0 0 30 20"><path d="M2 11c8-3 16-2 25-1M20 3l8 7-8 7"/></svg></button></nav>
+<nav id="nav"><button class="tape" id="mixb" hidden>Neu mischen</button><button class="tape" id="left"><svg viewBox="0 0 30 20"><path d="M28 11C20 8 12 9 3 10M10 3 2 10l8 7"/></svg> <span></span></button><button class="tape" id="right"><span></span> <svg viewBox="0 0 30 20"><path d="M2 11c8-3 16-2 25-1M20 3l8 7-8 7"/></svg></button></nav>
 <div id="hand" hidden><button class="tape" id="stop" hidden>Diashow beenden</button><button class="tape" id="act">Umdrehen</button><button class="tape" id="down">Zurücklegen</button></div>
 <div id="read" role="dialog" aria-label="Lesen" hidden><div id="stage"></div><div id="rbar"><button class="tape" id="rprev" aria-label="Zurückblättern"><svg viewBox="0 0 30 20"><path d="M28 11C20 8 12 9 3 10M10 3 2 10l8 7"/></svg></button><button class="tape" id="rclose">Zurücklegen</button><button class="tape" id="rnext" aria-label="Weiterblättern"><svg viewBox="0 0 30 20"><path d="M2 11c8-3 16-2 25-1M20 3l8 7-8 7"/></svg></button></div></div>
 
@@ -168,12 +188,12 @@ const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 /* ---------- Archive. MusicBrainz erlaubt eine Anfrage pro Sekunde ---------- */
 let chain=Promise.resolve(),last=0;
 const getJson=async u=>{const r=await fetch(u);if(!r.ok)throw Object.assign(Error('HTTP '+r.status),{status:r.status});return r.json()};
-const mb=path=>{
+const mb=(path,tries=3)=>{
   const p=chain.then(async()=>{
     for(let i=0;;i++){
       await wait(Math.max(0,last+1100-Date.now()));last=Date.now();
       try{return await getJson(MB+path+(path.includes('?')?'&':'?')+'fmt=json')}
-      catch(e){if(i>2||(e.status&&e.status!==503&&e.status!==429))throw e;await wait(1500*(i+1))}
+      catch(e){if(i>=tries||(e.status&&e.status!==503&&e.status!==429))throw e;await wait(1500*(i+1))}
     }});
   chain=p.catch(()=>{});return p;
 };
@@ -258,9 +278,9 @@ const mode=()=>{
 /* ---------- Drei Tische nebeneinander ---------- */
 let view=0,goH=0;
 const go=v=>{
-  v=Math.max(0,Math.min(2,v));if(v!==1&&autoH)down();view=v;clearTimeout(goH);const D=[0,1,2].map(i=>$('d'+i));D.forEach(d=>d.style.visibility='');
-  $('world').style.transform=`translateX(${(1-v)*100}%)`;goH=setTimeout(()=>D.forEach((d,i)=>d.style.visibility=i===v?'':'hidden'),calm?0:650);
-  $('left').hidden=!v;$('right').hidden=v===2;$('left').querySelector('span').textContent=['','Computer','Platte'][v];$('right').querySelector('span').textContent=['Platte','Lesen',''][v];
+  v=Math.max(-1,Math.min(2,v));if(v!==1&&autoH)down();view=v;clearTimeout(goH);const D=['dk','d0','d1','d2'].map($);D.forEach(d=>d.style.visibility='');
+  $('world').style.transform=`translateX(${(1-v)*100}%)`;goH=setTimeout(()=>D.forEach((d,i)=>d.style.visibility=i===v+1?'':'hidden'),calm?0:650);
+  $('left').hidden=v<0;$('mixb').hidden=v>=0;$('right').hidden=v===2;$('left').querySelector('span').textContent=['','Kiste','Computer','Platte'][v+1];$('right').querySelector('span').textContent=['Computer','Platte','Lesen',''][v+1];
   if(v)$('q').blur();mode();
 };
 
@@ -648,9 +668,9 @@ const screen=()=>{
     if(issue)g.append(ln('> Magazin',()=>{go(2);setTimeout(()=>issue&&$('mini').click(),600)}));
     if(songs?.tracks.length)g.append(ln('> Songtexte',()=>{go(2);setTimeout(()=>songs&&$('sheets').click(),600)}));
     if(eds.length>1)g.append(ln('> Pressungen',sub('eds')));if(hits.length>1)g.append(ln('> Andere Treffer',sub('hits')));
-    if(shelf.length>1)g.append(ln('> Zuletzt gehört',sub('old')));if(canTilt)g.append(ln(tiltOn?'> Neigung aus':'> Neigung an',tilt));
+    if(shelf.length>1)g.append(ln('> Zuletzt gehört',sub('old')));g.append(ln('> Plattenkiste',()=>go(-1)));if(canTilt)g.append(ln(tiltOn?'> Neigung aus':'> Neigung an',tilt));
     g.append(out('Spotify','https://open.spotify.com/search/'+q),out('Apple Music','https://music.apple.com/de/search?term='+q));add(g);
-  }else add(E('p','cur','Bereit. Was läuft gerade?'),...(shelf.length?[E('p','','Zuletzt gehört:'),...shelf.slice(0,8).map(x=>ln('> '+name(x),()=>{hits=[];put(x)}))]:[]));
+  }else add(E('p','cur','Bereit. Was läuft gerade?'),ln('> Plattenkiste',()=>go(-1)),...(shelf.length?[E('p','','Zuletzt gehört:'),...shelf.slice(0,8).map(x=>ln('> '+name(x),()=>{hits=[];put(x)}))]:[]));
   m.replaceChildren(...L);
 };
 $('ask').onsubmit=async e=>{
@@ -666,6 +686,228 @@ for(const n of[13,13,12])$('keys').append(h('div',{},...Array.from({length:n},(_
 $('q').addEventListener('input',()=>{const k=$('keys').querySelectorAll('i'),x=k[Math.random()*k.length|0];x.classList.add('dn');setTimeout(()=>x.classList.remove('dn'),110)});
 $('keys').onclick=()=>$('q').focus();
 const tock=()=>{$('clock').textContent=new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})};tock();setInterval(tock,10000);
+
+/* ---------- Ganz links: die Plattenkiste ---------- */
+/* Ältere Alben, von Hand ausgesucht: Künstler|Titel|Jahr|Richtung. Keine Klassik. Zeilen lassen sich frei ergänzen */
+const OLD=`Miles Davis|Kind of Blue|1959|Jazz
+John Coltrane|A Love Supreme|1965|Jazz
+Charles Mingus|Mingus Ah Um|1959|Jazz
+Dave Brubeck|Time Out|1959|Jazz
+Herbie Hancock|Head Hunters|1973|Jazz
+Alice Coltrane|Journey in Satchidananda|1971|Jazz
+Nina Simone|Pastel Blues|1965|Jazz
+Keith Jarrett|The Köln Concert|1975|Jazz
+The Beatles|Revolver|1966|Rock
+The Beatles|Abbey Road|1969|Rock
+The Rolling Stones|Sticky Fingers|1971|Rock
+The Velvet Underground & Nico|The Velvet Underground & Nico|1967|Rock
+The Beach Boys|Pet Sounds|1966|Pop
+The Doors|The Doors|1967|Rock
+The Jimi Hendrix Experience|Electric Ladyland|1968|Rock
+Pink Floyd|The Dark Side of the Moon|1973|Rock
+Pink Floyd|Animals|1977|Rock
+Led Zeppelin|Led Zeppelin IV|1971|Rock
+King Crimson|In the Court of the Crimson King|1969|Rock
+Genesis|Selling England by the Pound|1973|Rock
+Yes|Close to the Edge|1972|Rock
+David Bowie|Low|1977|Rock
+Roxy Music|For Your Pleasure|1973|Rock
+Fleetwood Mac|Rumours|1977|Rock
+Patti Smith|Horses|1975|Punk
+Television|Marquee Moon|1977|Punk
+Ramones|Ramones|1976|Punk
+The Clash|London Calling|1979|Punk
+Joy Division|Unknown Pleasures|1979|Wave
+Talking Heads|Remain in Light|1980|Wave
+The Cure|Disintegration|1989|Wave
+Kate Bush|Hounds of Love|1985|Pop
+Prince|Purple Rain|1984|Pop
+Michael Jackson|Thriller|1982|Pop
+ABBA|Arrival|1976|Pop
+Madonna|Like a Prayer|1989|Pop
+Eurythmics|Sweet Dreams (Are Made of This)|1983|Pop
+a‐ha|Hunting High and Low|1985|Pop
+Pet Shop Boys|Actually|1987|Pop
+George Michael|Faith|1987|Pop
+Whitney Houston|Whitney Houston|1985|Pop
+Tears for Fears|Songs From the Big Chair|1985|Pop
+Carole King|Tapestry|1971|Pop
+Queen|A Night at the Opera|1975|Rock
+Bruce Springsteen|Born to Run|1975|Rock
+Dire Straits|Brothers in Arms|1985|Rock
+U2|The Joshua Tree|1987|Rock
+AC/DC|Back in Black|1980|Rock
+Oasis|(What’s the Story) Morning Glory?|1995|Rock
+Black Sabbath|Paranoid|1970|Metal
+Iron Maiden|The Number of the Beast|1982|Metal
+Metallica|Master of Puppets|1986|Metal
+Motörhead|Ace of Spades|1980|Metal
+Marvin Gaye|What’s Going On|1971|Soul
+Stevie Wonder|Songs in the Key of Life|1976|Soul
+Aretha Franklin|Lady Soul|1968|Soul
+Curtis Mayfield|Curtis|1970|Soul
+Isaac Hayes|Hot Buttered Soul|1969|Soul
+Sly & the Family Stone|There’s a Riot Goin’ On|1971|Funk
+Funkadelic|Maggot Brain|1971|Funk
+Parliament|Mothership Connection|1975|Funk
+Bob Marley & The Wailers|Exodus|1977|Reggae
+Burning Spear|Marcus Garvey|1975|Reggae
+Lee “Scratch” Perry|Super Ape|1976|Reggae
+Fela Kuti|Zombie|1976|Afrobeat
+Jorge Ben|África Brasil|1976|Brasilien
+Milton Nascimento|Clube da Esquina|1972|Brasilien
+Buena Vista Social Club|Buena Vista Social Club|1997|Kuba
+Bob Dylan|Blood on the Tracks|1975|Folk
+Joni Mitchell|Blue|1971|Folk
+Nick Drake|Pink Moon|1972|Folk
+Neil Young|Harvest|1972|Folk
+Leonard Cohen|Songs of Leonard Cohen|1967|Folk
+Simon & Garfunkel|Bridge Over Troubled Water|1970|Folk
+Johnny Cash|At Folsom Prison|1968|Country
+Dolly Parton|Coat of Many Colors|1971|Country
+Willie Nelson|Red Headed Stranger|1975|Country
+Muddy Waters|Electric Mud|1968|Blues
+B.B. King|Live at the Regal|1965|Blues
+Kraftwerk|Trans Europa Express|1977|Elektronik
+Kraftwerk|Autobahn|1974|Elektronik
+Tangerine Dream|Phaedra|1974|Elektronik
+Brian Eno|Another Green World|1975|Elektronik
+Jean-Michel Jarre|Oxygène|1976|Elektronik
+Can|Tago Mago|1971|Krautrock
+Can|Ege Bamyası|1972|Krautrock
+NEU!|NEU!|1972|Krautrock
+Faust|Faust IV|1973|Krautrock
+Harmonia|Musik von Harmonia|1974|Krautrock
+Ton Steine Scherben|Keine Macht für Niemand|1972|Deutsch
+Nina Hagen Band|Nina Hagen Band|1978|Deutsch
+Ideal|Ideal|1980|Deutsch
+Einstürzende Neubauten|Halber Mensch|1985|Deutsch
+Depeche Mode|Violator|1990|Wave
+Public Enemy|It Takes a Nation of Millions to Hold Us Back|1988|Hip-Hop
+De La Soul|3 Feet High and Rising|1989|Hip-Hop
+A Tribe Called Quest|The Low End Theory|1991|Hip-Hop
+Wu-Tang Clan|Enter the Wu-Tang (36 Chambers)|1993|Hip-Hop
+Nas|Illmatic|1994|Hip-Hop
+Lauryn Hill|The Miseducation of Lauryn Hill|1998|Soul
+Massive Attack|Mezzanine|1998|Elektronik
+Portishead|Dummy|1994|Elektronik
+Aphex Twin|Selected Ambient Works 85–92|1992|Elektronik
+Daft Punk|Homework|1997|Elektronik
+Björk|Homogenic|1997|Elektronik
+My Bloody Valentine|Loveless|1991|Indie
+Pixies|Doolittle|1989|Indie
+Sonic Youth|Goo|1990|Indie
+Nirvana|Nevermind|1991|Rock
+PJ Harvey|To Bring You My Love|1995|Rock
+Radiohead|OK Computer|1997|Rock
+Tocotronic|Digital ist besser|1995|Deutsch
+Radiohead|In Rainbows|2007|Rock
+Amy Winehouse|Back to Black|2006|Soul
+Arcade Fire|Funeral|2004|Indie
+Madvillain|Madvillainy|2004|Hip-Hop
+J Dilla|Donuts|2006|Hip-Hop
+Burial|Untrue|2007|Elektronik
+LCD Soundsystem|Sound of Silver|2007|Elektronik
+Peter Fox|Stadtaffe|2008|Deutsch
+Bon Iver|For Emma, Forever Ago|2007|Folk
+Fleet Foxes|Fleet Foxes|2008|Folk
+Daft Punk|Random Access Memories|2013|Elektronik
+Kendrick Lamar|To Pimp a Butterfly|2015|Hip-Hop
+Frank Ocean|Blonde|2016|Soul
+Solange|A Seat at the Table|2016|Soul
+Kamasi Washington|The Epic|2015|Jazz
+Tame Impala|Currents|2015|Rock
+David Bowie|Blackstar|2016|Rock
+Nick Cave & The Bad Seeds|Skeleton Tree|2016|Rock
+Khruangbin|Con todo el mundo|2018|Funk
+Michael Kiwanuka|Kiwanuka|2019|Soul
+Fiona Apple|Fetch the Bolt Cutters|2020|Pop
+Robyn|Body Talk|2010|Pop
+Adele|21|2011|Pop
+Lorde|Melodrama|2017|Pop
+Billie Eilish|When We All Fall Asleep, Where Do We Go?|2019|Pop
+Dua Lipa|Future Nostalgia|2020|Pop
+Harry Styles|Harry’s House|2022|Pop
+The Strokes|Is This It|2001|Rock
+The White Stripes|Elephant|2003|Rock
+Arctic Monkeys|AM|2013|Rock
+Floating Points, Pharoah Sanders & The London Symphony Orchestra|Promises|2021|Jazz
+Little Simz|Sometimes I Might Be Introvert|2021|Hip-Hop
+Fontaines D.C.|Skinty Fia|2022|Punk
+Rosalía|MOTOMAMI|2022|Pop
+Sault|Untitled (Black Is)|2020|Soul
+Deafheaven|Sunbather|2013|Metal
+Tyler, the Creator|IGOR|2019|Hip-Hop`.split('\n').map(l=>{const[artist,title,year,g]=l.split('|');return{artist,title,year,g}});
+const NOPE=/classical|klassi[kc]|baroque|barock|opera\b|oper\b|orchestral|chamber music|symphon|choral|audiobook|hörbuch|hörspiel|spoken|audio drama/i;
+const norm=t=>(t||'').normalize('NFKD').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'');
+const mixed=l=>{l=[...l];for(let i=l.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[l[i],l[j]]=[l[j],l[i]]}return l};
+let crate=[],cp=0,cv=0,craf=0,cbusy=false,cTry=0;const cSeen=new Set(load('kisteGesehen',[]));
+/* je Richtung eine Platte, bei Rock und Pop bis zu zwei; kein Künstler doppelt */
+const pick=(l,n)=>{const g={},a=new Set(),out=[],pool=mixed(l),fresh=[...pool.filter(x=>!cSeen.has(norm(x.artist+x.title))),...pool.filter(x=>cSeen.has(norm(x.artist+x.title)))];
+  for(const x of fresh)if(out.length<n&&(g[x.g]||0)<(/^(Rock|Pop)$/.test(x.g)?2:1)&&!a.has(x.artist)){g[x.g]=(g[x.g]||0)+1;a.add(x.artist);out.push(x)}return out};
+const rgs=async q=>(await mb('release-group?limit=100&query='+encodeURIComponent(q),0))['release-groups']||[];
+const tagsOf=g=>(g.tags||[]).map(t=>t.name).join(' ');
+const newest=async()=>{
+  const d=await getJson('https://api.listenbrainz.org/1/stats/sitewide/release-groups?count=100&range=month'),ids=[...new Set((d.payload?.release_groups||[]).map(x=>x.release_group_mbid).filter(Boolean))].slice(0,90);
+  if(!ids.length)return[];const ago=new Date();ago.setMonth(ago.getMonth()-12);const from=ago.toISOString().slice(0,10),now=new Date().toISOString().slice(0,10);
+  return(await rgs(`rgid:(${ids.join(' OR ')})`)).filter(g=>{const f=g['first-release-date']||'';return f.length>=7&&f>=from.slice(0,f.length)&&f<=now&&g['primary-type']==='Album'&&!g['secondary-types']?.length&&!NOPE.test(tagsOf(g))}).map(g=>({...album(g),neu:true,g:[...(g.tags||[])].sort((a,b)=>b.count-a.count)[0]?.name||''}));
+};
+const older=async l=>{
+  const esc=t=>t.replace(/["\\]/g,' '),gs=await rgs(l.map(x=>`(releasegroup:"${esc(x.title)}" AND artist:"${esc(x.artist)}")`).join(' OR '));
+  return l.map(x=>{const t=norm(x.title),c=gs.filter(g=>norm(g.title)===t||norm(g.title).startsWith(t)||t.startsWith(norm(g.title))&&norm(g.title).length>3).filter(g=>{const a=norm(credit(g['artist-credit'])),b=norm(x.artist);return a.includes(b)||b.includes(a)})
+    .map(g=>({g,s:(g['primary-type']==='Album'?4:0)-(g['secondary-types']?.length?2:0)+((g['first-release-date']||'').slice(0,4)===x.year?5:0)+(norm(g.title)===t?2:0)})).sort((p,q)=>q.s-p.s)[0];
+    return c&&{...album(c.g),year:x.year,g:x.g}}).filter(Boolean);
+};
+const fillCrate=async force=>{
+  const day=new Date().toLocaleDateString('sv'),old=load('kiste',null);
+  if(!force&&old?.day===day&&old.list?.length>5){if(!crate.length)setCrate(old.list);return}
+  if(cbusy)return;cbusy=true;cTry=Date.now();cnote();
+  try{
+    const RP=x=>/^(Rock|Pop)$/.test(x.g),alt=OLD.filter(x=>+x.year<2000),a0=[...pick(alt.filter(x=>x.g==='Rock'),1),...pick(alt.filter(x=>x.g==='Pop'),1)],a=[...a0,...pick(alt.filter(x=>!RP(x)),4)],names=new Set(a.map(x=>x.artist)),b=pick(OLD.filter(x=>+x.year>=2000&&!names.has(x.artist)),4);
+    const[n,o]=await Promise.all([newest().catch(()=>[]),older([...a,...b]).catch(()=>[])]);
+    const by=new Set(o.map(x=>x.artist)),neu=[];for(const x of mixed(n))if(neu.length<6&&!by.has(x.artist)){by.add(x.artist);neu.push(x)}
+    const all=[...neu,...o],ok=await Promise.all(all.map(x=>fetchPic(cover(x.id,250)))),good=all.filter((x,i)=>ok[i]);
+    /* mischen, aber so, dass sich Neues und Altes abwechseln */
+    const N=mixed(good.filter(x=>x.neu)).slice(0,5),A=mixed(good.filter(x=>!x.neu)).slice(0,8),list=[];
+    while(N.length||A.length){if(A.length)list.push(A.shift());if(N.length)list.push(N.shift())}
+    if(!list.length)throw 0;
+    list.forEach(x=>cSeen.add(norm(x.artist+x.title)));save('kisteGesehen',[...cSeen].slice(-90));save('kiste',{day:n.length?day:'',list});setCrate(list);
+  }catch{if(old?.list?.length&&!crate.length)setCrate(old.list)}
+  cbusy=false;cnote();
+};
+const setCrate=l=>{
+  crate=l.map((a,i)=>{const e=E('div','rec'),s=E('i');e.append(pic(cover(a.id,500),''),s);if(a.neu)e.append(E('b','','NEU'));e.style.zIndex=50-i;e._i=i;return{a,e,s}});
+  $('recs').replaceChildren(...crate.map(c=>c.e));cp=-1.5;ct=0;cv=0;cspin();cnote();
+};
+let ct=0,cheld=false,cn=-1;
+const cdraw=()=>crate.forEach(({e,s},i)=>{
+  const d=i-cp,on=d>-1.02&&d<6.5;e.style.display=on?'':'none';if(!on)return;
+  const f=Math.max(0,-d);e.style.transform=f?`perspective(900px) translateY(${f*26}px) rotateX(${5-f*84}deg)`:`perspective(900px) translate3d(${(i%3-1)*3}px,${-d*29}px,${-d*40}px) rotateX(5deg) rotate(${(i*7%5-2)*.35}deg)`;
+  e.style.opacity=f>.7?(1-f)/.3:d>5.5?6.5-d:1;s.style.opacity=f?f*.5:Math.min(.5,d*.09);
+});
+const cspin=()=>{if(!craf)craf=requestAnimationFrame(function t(){if(!cheld){const d=ct-cp;cp+=calm?d:d*.17;if(Math.abs(d)<.003)cp=ct}cdraw();const n=Math.max(0,Math.min(crate.length-1,Math.round(cp)));if(n!==cn)cnote();craf=cheld||cp!==ct?requestAnimationFrame(t):0})};
+const cnote=()=>{
+  cn=Math.max(0,Math.min(crate.length-1,Math.round(cp)));const c=crate[cn]?.a,b=$('ctag');$('mixb').disabled=cbusy;$('mixb').textContent=cbusy?'Wird gemischt …':'Neu mischen';
+  b.hidden=!c;if(c){b.replaceChildren(E('strong','',c.title),E('span','',c.artist),E('small','',[c.year,c.g].filter(Boolean).join(', ')));if(!known.has('kiste'))b.append(E('small','tipp','Runterwischen blättert, antippen legt auf'))}
+  $('chint').textContent=c?'':cbusy?'Die Kiste wird gerade gefüllt …':'Die Kiste ist leer. Tipp auf „Neu mischen“';
+};
+const ctake=i=>{const c=crate[i];if(!c||c.go)return;done('kiste');c.go=1;c.e.style.transition='transform .4s ease-in,opacity .4s';c.e.style.transform='perspective(900px) translateY(-85%) rotateX(0)';c.e.style.opacity=0;
+  setTimeout(()=>{hits=[];const{id,title,artist,artistId,year}=c.a;go(0);put({id,title,artist,artistId,year});setTimeout(()=>{c.go=0;c.e.style.transition='';cdraw()},700)},calm?0:330)};
+{
+  const D=$('dk');let s=null;
+  D.addEventListener('pointerdown',e=>{if(e.target.closest('button')||!e.isPrimary)return;try{D.setPointerCapture(e.pointerId)}catch{}s={x:e.clientX,y:e.clientY,l:e.clientY,p:cp,t:e.timeStamp,el:e.target.closest('.rec')};cheld=true;cv=0;cspin()});
+  D.addEventListener('pointermove',e=>{if(!s||!e.isPrimary)return;const dy=e.clientY-s.y,dx=e.clientX-s.x;if(!s.ax&&Math.hypot(dx,dy)>9)s.ax=Math.abs(dx)>Math.abs(dy)*1.2?'x':'y';
+    if(s.ax==='y'){cp=Math.max(-.35,Math.min(crate.length-.65,s.p+dy/95));cv=cv*.5+(e.clientY-s.l)/95*.5;s.l=e.clientY;s.t=e.timeStamp}});
+  const end=e=>{if(!s||!e.isPrimary)return;const q=s;s=null;cheld=false;const lim=v=>Math.max(0,Math.min(crate.length-1,v));
+    if(q.ax==='x'){ct=lim(Math.round(cp));cspin();if(e.type==='pointerup'&&Math.abs(e.clientX-q.x)>60)go(view+(e.clientX<q.x?1:-1));return}
+    if(q.ax==='y'){if(e.timeStamp-q.t>90)cv=0;ct=lim(Math.round(cp+cv*5));if(ct===Math.round(q.p)&&Math.abs(e.clientY-q.y)>34)ct=lim(ct+Math.sign(e.clientY-q.y));cspin();if(Math.abs(ct-q.p)>.5)done('kiste');cnote();return}
+    ct=lim(Math.round(cp));cspin();if(e.type==='pointerup'&&q.el){const i=q.el._i;if(i===ct)ctake(i);else{ct=i;cspin()}}};
+  D.addEventListener('pointerup',end);D.addEventListener('pointercancel',end);
+  D.addEventListener('wheel',e=>{ct=Math.max(0,Math.min(crate.length-1,ct+Math.sign(e.deltaY)));cspin()},{passive:true});
+}
+$('ctag').onclick=()=>ctake(cn);$('mixb').onclick=()=>fillCrate(true);
+addEventListener('keydown',e=>{if(view!==-1||!$('read').hidden)return;const d=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;if(d){ct=Math.max(0,Math.min(crate.length-1,ct+d));cspin()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-cTry>600000)fillCrate()});
 
 /* ---------- Von allein: nimmt alle 12 Sekunden etwas Neues in die Hand ---------- */
 let autoH=0,ai=0;
@@ -696,7 +938,7 @@ let ow=innerWidth;addEventListener('resize',()=>{if(innerWidth===ow&&document.ac
 const flag=v=>{try{v?sessionStorage.setItem('offen','1'):sessionStorage.removeItem('offen')}catch{}};
 let fell=false;try{fell=sessionStorage.getItem('offen')==='1';if(fell)sessionStorage.setItem('sparsam','1');thin=sessionStorage.getItem('sparsam')==='1'}catch{}
 flag(!document.hidden);addEventListener('pagehide',()=>flag(false));document.addEventListener('visibilitychange',()=>flag(!document.hidden));
-rightEmpty('Such links am Computer ein Album, dann gibt es hier was zu lesen');go(0);if(fell){err='Zu wenig Speicher, Neustart. Ab jetzt kleinere Bilder.';paint()}
+rightEmpty('Such links am Computer ein Album, dann gibt es hier was zu lesen');go(0);cnote();setTimeout(fillCrate,300);if(fell){err='Zu wenig Speicher, Neustart. Ab jetzt kleinere Bilder.';paint()}
 }
 </script>
 </body>
