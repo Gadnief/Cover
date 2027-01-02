@@ -55,13 +55,13 @@ button{border:0;background:none;cursor:pointer;min-height:44px;touch-action:mani
 #nav,#hand,#rbar{position:fixed;z-index:12;left:14px;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;gap:10px;pointer-events:none}
 #nav>*,#hand>*,#rbar>*{pointer-events:auto}#hand{justify-content:center}
 #nav svg,#rbar svg{width:30px;height:20px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-#left,#act{transform:rotate(-1.5deg)}#right,#down{transform:rotate(1.3deg)}#right{margin-left:auto}
+#left,#act{transform:rotate(-1.5deg)}#right,#down{transform:rotate(1.3deg)}#right{margin-left:auto}#nav{align-items:center}#nav .tape{white-space:nowrap}#nav.eng .tape{font-size:17px;padding:6px 10px}#nav.eng svg{width:24px}#pack{font-size:17px;padding:6px 10px;min-height:44px;background:var(--paper)}
 
 /* ---- linker Tisch: der Rechner ---- */
 #comp{position:absolute;left:50%;top:calc(24px + env(safe-area-inset-top));width:min(92vw,440px);transform:translateX(-50%);filter:drop-shadow(8px 14px 14px #0009)}
 .case{background:linear-gradient(170deg,#e9dfc4,#cfc2a0 70%,#b5a680);border-radius:16px 16px 9px 9px;padding:16px 16px 12px;box-shadow:inset 0 2px 0 #fff9,inset -3px -4px 0 #8f815d66}
 .bez{background:#3d382c;border-radius:22px;padding:13px;box-shadow:inset 0 4px 10px #000c,0 1px 0 #fff8}
-#scr{position:relative;height:clamp(250px,49vh,450px);border-radius:26px/22px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#0f3320,#06150d 78%);color:#8dffb0;font:20px/1.15 Bildschirm,Menlo,monospace;text-shadow:0 0 7px #4dff8a99;text-transform:uppercase;display:flex;flex-direction:column;padding:16px 16px 10px}
+#scr{position:relative;height:clamp(230px,calc(100vh - 352px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),500px);border-radius:26px/22px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#0f3320,#06150d 78%);color:#8dffb0;font:20px/1.15 Bildschirm,Menlo,monospace;text-shadow:0 0 7px #4dff8a99;text-transform:uppercase;display:flex;flex-direction:column;padding:16px 16px 10px}
 #scr::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(#0000 0 2px,#0004 2px 4px),radial-gradient(ellipse at 28% 12%,#ffffff24,#0000 42%)}
 #scr h1{font:inherit;margin:0 0 4px;display:flex;justify-content:space-between}
 #ask{display:flex;align-items:center;border:2px solid #8dffb0;padding:0 8px;height:46px;flex:none}
@@ -69,7 +69,9 @@ button{border:0;background:none;cursor:pointer;min-height:44px;touch-action:mani
 #q::placeholder{color:#8dffb099}#q::-webkit-search-cancel-button{display:none}
 #scr button,#scr a{text-transform:uppercase}#ask button{font-size:22px;min-width:44px;min-height:42px;padding:0}
 #menu{flex:1;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;margin-top:8px;scrollbar-width:none}
-#menu p{margin:2px 0 6px;overflow-wrap:anywhere}#menu .err{background:#8dffb0;color:#06150d;text-shadow:none;padding:4px 8px}
+#menu{-webkit-mask-image:linear-gradient(#000 calc(100% - 20px),#0000);mask-image:linear-gradient(#000 calc(100% - 20px),#0000);padding-bottom:16px}#menu p{margin:2px 0 6px;overflow-wrap:anywhere}#menu .err{background:#8dffb0;color:#06150d;text-shadow:none;padding:4px 8px}
+.hear{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 6px}.hear a.ln{border:2px solid #8dffb0;justify-content:center;min-height:42px}
+.sec{margin:8px 0 0!important;border-bottom:1px solid #8dffb066;color:#8dffb0b3}.dimm{color:#8dffb0cc}
 .two-col{display:grid;grid-template-columns:1fr 1fr;column-gap:10px}
 .ln{display:block;width:100%;text-align:left;min-height:40px;padding:3px 2px;text-decoration:none;color:inherit;line-height:1.05;overflow-wrap:anywhere}a.ln{display:flex;align-items:center}
 .ln:active,.ln.on{background:#8dffb0;color:#06150d;text-shadow:none}
@@ -206,7 +208,7 @@ button{border:0;background:none;cursor:pointer;min-height:44px;touch-action:mani
     <button id="sheets" aria-label="Songtexte lesen" hidden><span class="clip"></span><div id="slist"></div></button>
   </section>
 </div>
-<nav id="nav"><button class="tape" id="mixb" hidden>Neu mischen</button><button class="tape" id="left"><svg viewBox="0 0 30 20"><path d="M28 11C20 8 12 9 3 10M10 3 2 10l8 7"/></svg> <span></span></button><button class="tape" id="right"><span></span> <svg viewBox="0 0 30 20"><path d="M2 11c8-3 16-2 25-1M20 3l8 7-8 7"/></svg></button></nav>
+<nav id="nav"><button class="tape" id="mixb" hidden>Neu mischen</button><button class="tape" id="left"><svg viewBox="0 0 30 20"><path d="M28 11C20 8 12 9 3 10M10 3 2 10l8 7"/></svg> <span></span></button><button class="tape" id="pack" hidden>Auspacken</button><button class="tape" id="right"><span></span> <svg viewBox="0 0 30 20"><path d="M2 11c8-3 16-2 25-1M20 3l8 7-8 7"/></svg></button></nav>
 <div id="hand" hidden><button class="tape" id="stop" hidden>Diashow beenden</button><button class="tape" id="act">Umdrehen</button><button class="tape" id="down">Zurücklegen</button></div>
 <div id="read" role="dialog" aria-label="Lesen" hidden><div id="stage"></div><div id="rbar"><button class="tape" id="rprev" aria-label="Zurückblättern"><svg viewBox="0 0 30 20"><path d="M28 11C20 8 12 9 3 10M10 3 2 10l8 7"/></svg></button><button class="tape" id="rclose">Zurücklegen</button><button class="tape" id="rnext" aria-label="Weiterblättern"><svg viewBox="0 0 30 20"><path d="M2 11c8-3 16-2 25-1M20 3l8 7-8 7"/></svg></button></div></div>
 
@@ -240,7 +242,7 @@ const album=g=>({id:g.id,title:g.title,artist:credit(g['artist-credit']),artistI
 /* ---------- Tisch: jedes Ding hat Lage, Drehung, Größe und Schwung ---------- */
 let loading=false,thin=false,loadText='',loadN=0,loadAll=0;
 const T=$('table'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let W=innerWidth,H=innerHeight,S=300,items=[],sleeve=null,top=10,raf=0,prev=0,lean=null;
+let W=innerWidth,H=innerHeight,S=300,items=[],sleeve=null,top=10,raf=0,prev=0;
 const size=()=>{W=innerWidth;H=innerHeight;S=Math.min(W*.7,H*.44,460)};size();
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const rot=(x,y,d)=>{const a=d*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return[x*c-y*s,x*s+y*c]};
@@ -259,7 +261,7 @@ const tuck=()=>{
   });
 };
 const step=now=>{
-  const dt=Math.min(32,now-prev||16)/16;prev=now;let busy=!!lean;
+  const dt=Math.min(32,now-prev||16)/16;prev=now;let busy=false;
   for(const o of items){
     if(o.in){busy=busy||o.busy;continue}
     if(o.to){
@@ -267,7 +269,6 @@ const step=now=>{
       for(const p of['x','y','r','s']){const d=t[p]-o[p];o[p]+=d*k;far+=Math.abs(d)*(p==='s'?100:1)}
       if(far<.6){Object.assign(o,{x:t.x,y:t.y,r:t.r,s:t.s});o.to=null}else busy=true;draw(o);
     }else if(!o.held){
-      if(lean&&!o.up){const g=o===sleeve?.25:.5;o.vx+=lean[0]*g*dt;o.vy+=lean[1]*g*dt}
       if(Math.abs(o.vx)+Math.abs(o.vy)+Math.abs(o.vr)>.05){
         o.x+=o.vx*dt;o.y+=o.vy*dt;o.r+=o.vr*dt;const f=Math.pow(.92,dt);o.vx*=f;o.vy*=f;o.vr*=f;
         const m=o===sleeve?o.w*.42:20;if(o.x<m||o.x>W-m){o.x=Math.max(m,Math.min(W-m,o.x));o.vx*=-.4}
@@ -300,7 +301,7 @@ const crisp=async o=>{
 };
 const free=o=>{o.in=false;o.pull=0;o.el.style.display='';ready(o);front(o);warm();label()};
 const stow=o=>{if(o.up)o.up=null;o.in=true;o.out=false;o.to=null;o.pk=.6;o.pull=0;o.vx=o.vy=o.vr=0;o.el.classList.remove('flipped');items=[...items.filter(x=>x!==o)];items.splice(items.indexOf(sleeve)+1,0,o);tuck();label();kick()};
-const label=()=>paint();
+const label=()=>{$('pack').textContent=inside().length?'Auspacken':'Einpacken';paint()};
 
 /* Es gibt genau zwei Zustände: auf dem Tisch (Größe 1) oder in der Hand (groß, Tisch abgedunkelt) */
 const fit=o=>Math.min(W*.96/o.w,(H-150)/o.h);
@@ -308,7 +309,7 @@ const mode=()=>{
   const o=items.find(i=>i.up);$('dim').classList.toggle('on',!!o);$('hand').hidden=!o||view!==1;$('nav').hidden=!!o&&view===1||!$('read').hidden;
   $('stop').hidden=!autoH;$('act').hidden=!!autoH||(o?.kind==='heft'&&o.pages.length<2);
   if(o)$('act').textContent=o.kind==='heft'?'Umblättern':'Umdrehen';
-  tip();paint();
+  $('pack').hidden=view!==1||loading||items.length<2;$('nav').classList.toggle('eng',!$('pack').hidden);tip();paint();
 };
 /* ---------- Drei Tische nebeneinander ---------- */
 let view=0,goH=0;
@@ -618,13 +619,13 @@ const print=i=>{
   const ci=later(hero?hero.big:cover(a.id,1200)),big=E('div','big'),ul=E('ul'),sub=E('div','sub');sub.append(E('span','','Das Heft zum Hören'),E('span','',a.year||''));
   for(const[n,p]of starts.filter(x=>x[0]!=='Impressum').slice(1,5))ul.append(E('li','',`${n}, Seite ${p}`));
   big.append(E('div','who',a.artist),E('h2','',a.title),ul);if(hero)big.append(E('small','',hero.lic));c.append(ci,E('div','mast','PLATTENTISCH'),sub,big);
-  lab.remove();return out;
+  lab.remove();out.starts=starts;return out;
 };
 let magPages=[];
 const reprint=()=>{
   sizePage();if(!$('read').hidden)shut();if(songs&&!$('sheets').hidden)listSongs();if(!issue)return;
   magPages=print(issue);const m=$('mini'),w=Math.min(W*.6,H*.36,340),k=w/PW,c=magPages[0].cloneNode(true);c.style.cssText=`width:${PW}px;height:${PH}px;right:auto;bottom:auto;transform:scale(${k})`;wakeImgs(c);
-  m.style.width=w+'px';m.style.height=PH*k+'px';m.replaceChildren(c);m.hidden=false;$('rnote').textContent='';
+  m.style.width=w+'px';m.style.height=PH*k+'px';m.replaceChildren(c);m.hidden=false;$('rnote').textContent='';paint();
 };
 
 /* ---------- Songtexte: getippte Blätter ---------- */
@@ -685,6 +686,11 @@ const ln=(t,f,on)=>h('button',{type:'button',className:'ln'+(on?' on':''),onclic
 const sub=p=>()=>{page=p;err='';paint();$('menu').scrollTop=0};
 const bar=(n,all)=>{const s=E('div','seg'+(all?'':' wait'));for(let i=0;i<16;i++){const c=E('i',all&&i<Math.max(1,n/all*16)?'f':'');c.style.animationDelay=i*.07+'s';s.append(c)}return s};
 const stopAll=()=>{at++;et++;sn++;seeking=false;wake(false);clear();loading=false;cur=null;songs=null;rightEmpty('Such links am Computer ein Album, dann gibt es hier was zu lesen');$('hint').textContent='';mode()};
+let qf=false;
+/* vom Rechner direkt zur passenden Seite auf dem Lesetisch */
+const readMag=n=>{const id=issue.a.id;go(2);setTimeout(()=>{if(issue?.a.id===id&&view===2){kept['m'+id]=n;$('mini').click()}},calm?0:620)};
+const readSong=n=>{const id=songs.a.id;go(2);setTimeout(()=>{if(songs?.a.id===id&&view===2){kept['s'+id]=n;$('sheets').click()}},calm?0:620)};
+$('q').addEventListener('focus',()=>{qf=true;paint();$('menu').scrollTop=0});$('q').addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==$('q')){qf=false;paint()}},260));
 const paint=()=>{if(!pr)pr=requestAnimationFrame(()=>{pr=0;screen()})};
 const screen=()=>{
   const m=$('menu'),L=[],add=(...x)=>L.push(...x),shelf=load('regal',[]),name=a=>`${a.artist}: ${a.title}`;
@@ -692,20 +698,28 @@ const screen=()=>{
   if(err)add(E('p','err',err));
   if(seeking)add(E('p','cur','Durchsuche Archiv'),bar());
   else if(loading){add(E('p','',name(cur)),E('p','cur',loadText.replace(' …','')),bar(loadN,loadAll),ln('> Abbrechen',stopAll))}
-  else if(page==='eds'){add(ln('< Zurück',sub('main')),E('p','','Andere Pressungen:'),...eds.slice(0,40).map(r=>{const n=r['cover-art-archive'].count;return ln(`> ${[(r.date||'').slice(0,4),r.country,FORMAT(r),r['label-info']?.[0]?.label?.name].filter(Boolean).join(' ')} (${n} ${n===1?'Bild':'Bilder'})`,()=>edition(r,cur,at),r.id===edOn)}))}
-  else if(page==='hits')add(ln('< Zurück',sub('main')),E('p','','Weitere Treffer:'),...hits.filter(x=>x.id!==cur?.id).map(x=>ln(`> ${name(x)} ${x.year}`,()=>put(x))));
-  else if(page==='old')add(ln('< Zurück',sub('main')),E('p','','Zuletzt gehört:'),...shelf.slice(0,30).map(x=>ln(`> ${name(x)}`,()=>{hits=[];put(x)})));
+  else if(page==='eds'){add(ln('< Zurück',sub('main')),E('p','sec','Andere Pressungen'),...eds.slice(0,40).map(r=>{const n=r['cover-art-archive'].count;return ln(`> ${[(r.date||'').slice(0,4),r.country,FORMAT(r),r['label-info']?.[0]?.label?.name].filter(Boolean).join(' ')} (${n} ${n===1?'Bild':'Bilder'})`,()=>edition(r,cur,at),r.id===edOn)}))}
+  else if(qf){ /* Suchfeld angetippt: zuletzt Gehörtes, beim Tippen gefiltert */
+    const t=norm($('q').value),l=shelf.filter(x=>!t||norm(name(x)).includes(t)).slice(0,20);
+    add(E('p','sec',l.length?'Zuletzt gehört':'Eingabe, dann Los'),...l.map(x=>ln('> '+name(x),()=>{hits=[];put(x)})));
+  }
+  else if(page==='hits')add(ln('< Zurück',sub('main')),E('p','sec','Weitere Treffer'),...hits.filter(x=>x.id!==cur?.id).map(x=>ln(`> ${name(x)} ${x.year}`,()=>put(x))));
+  else if(page==='tracks'&&songs)add(ln('< Zurück',sub('main')),E('p','sec','Titel antippen zeigt den Text'),...songs.tracks.map((k,i)=>ln(`${i+1}. ${k.title} ${mmss(k.len)}`,()=>readSong(i+1))));
+  else if(page==='disc'&&issue)add(ln('< Zurück',sub('main')),E('p','sec','Alben von '+cur.artist),...issue.albums.map(x=>ln(`> ${x.year} ${x.title}`,()=>{hits=[];put(x)},x.id===cur.id)));
   else if(sleeve&&cur){
-    const g=E('div','two-col'),q=encodeURIComponent(cur.artist+' '+cur.title),out=(t,u)=>h('a',{className:'ln',href:u,target:'_blank',rel:'noopener',textContent:'> '+t}),full=inside().length;
-    add(E('p','','Auf dem Tisch: '+name(cur)));
-    if(items.length>1)g.append(ln(full?'> Auspacken':'> Einpacken',()=>{go(1);setTimeout(()=>{if(sleeve&&!loading)full?spill():tidy()},500)}));
-    g.append(ln('> Diashow',()=>{go(1);setTimeout(()=>sleeve&&auto(true),500)}));
-    if(issue)g.append(ln('> Magazin',()=>{go(2);setTimeout(()=>issue&&$('mini').click(),600)}));
-    if(songs?.tracks.length)g.append(ln('> Songtexte',()=>{go(2);setTimeout(()=>songs&&$('sheets').click(),600)}));
-    if(eds.length>1)g.append(ln('> Pressungen',sub('eds')));if(hits.length>1)g.append(ln('> Andere Treffer',sub('hits')));
-    if(shelf.length>1)g.append(ln('> Zuletzt gehört',sub('old')));g.append(ln('> Plattenkiste',()=>go(-1)),ln('> Musiknews',()=>{go(-1);setTimeout(pullZine,650)}));if(canTilt)g.append(ln(tiltOn?'> Neigung aus':'> Neigung an',tilt));
-    g.append(out('Spotify','https://open.spotify.com/search/'+q),out('Apple Music','https://music.apple.com/de/search?term='+q));add(g);
-  }else add(E('p','cur','Bereit. Was läuft gerade?'),ln('> Plattenkiste',()=>go(-1)),ln('> Musiknews',()=>{go(-1);setTimeout(pullZine,650)}),...(shelf.length?[E('p','','Zuletzt gehört:'),...shelf.slice(0,8).map(x=>ln('> '+name(x),()=>{hits=[];put(x)}))]:[]));
+    const q=encodeURIComponent(cur.artist+' '+cur.title),grid=()=>E('div','two-col'),out=(t,u)=>h('a',{className:'ln',href:u,target:'_blank',rel:'noopener',textContent:t,ariaLabel:'Anhören bei '+t}),T=songs?.tracks||[],sum=mmss(T.reduce((n,k)=>n+(k.len||0),0));
+    const G=[...(issue?.rg?.genres||[])].sort((x,y)=>y.count-x.count).slice(0,1).map(x=>x.name).join(', ');
+    add(E('p','',name(cur)),E('p','dimm',[cur.year,issue&&issue.base['label-info']?.[0]?.label?.name,G,T.length&&`${T.length} Titel${sum?' in '+sum:''}`].filter(Boolean).join(', ')));
+    const b=E('div','hear');b.append(out('Qobuz','https://www.qobuz.com/de-de/search/albums/'+q),out('Spotify','https://open.spotify.com/search/'+q),out('Apple','https://music.apple.com/de/search?term='+q));add(b);
+    const a=grid(),has=new Map(issue?magPages.starts:[]),chap=(k,t)=>has.has(k)&&a.append(ln('> '+t,()=>readMag(has.get(k)-1)));
+    if(T.length)a.append(ln('> Titelliste',sub('tracks')),ln('> Songtexte',()=>readSong(0)));
+    chap('Das Album','Albumstory');chap('Wer macht was','Mitwirkende');chap('Porträt','Porträt');chap('Besetzung','Besetzung');
+    if(issue?.albums.length>1)a.append(ln('> Alle Alben',sub('disc')));
+    if(eds.length>1)a.append(ln('> Pressungen',sub('eds')));
+    if(items.length>1)a.append(ln('> Diashow',()=>{go(1);setTimeout(()=>sleeve&&!loading&&auto(true),500)}));
+    if(hits.length>1)a.append(ln('> Treffer',sub('hits')));
+    add(a);if(!issue&&!$('rnote').textContent.includes('leider'))add(E('p','cur dimm','Mehr Infos werden geladen'));
+  }else add(E('p','cur','Bereit. Was läuft gerade?'),...(shelf.length?[E('p','sec','Zuletzt gehört'),...shelf.slice(0,8).map(x=>ln('> '+name(x),()=>{hits=[];put(x)}))]:[E('p','dimm','Künstler und Album eintippen')]));
   m.replaceChildren(...L);
 };
 $('ask').onsubmit=async e=>{
@@ -718,7 +732,7 @@ $('ask').onsubmit=async e=>{
   paint();
 };
 for(const n of[13,13,12])$('keys').append(h('div',{},...Array.from({length:n},(_,i)=>E('i',n===13&&i===0&&!$('keys').children.length?'r':i===0||i===n-1?'d':''))));$('keys').append(h('div',{},E('i','sp')));
-$('q').addEventListener('input',()=>{const k=$('keys').querySelectorAll('i'),x=k[Math.random()*k.length|0];x.classList.add('dn');setTimeout(()=>x.classList.remove('dn'),110)});
+$('q').addEventListener('input',()=>{paint();const k=$('keys').querySelectorAll('i'),x=k[Math.random()*k.length|0];x.classList.add('dn');setTimeout(()=>x.classList.remove('dn'),110)});
 $('keys').onclick=()=>$('q').focus();
 const tock=()=>{$('clock').textContent=new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})};tock();setInterval(tock,10000);
 
@@ -1147,15 +1161,8 @@ const auto=on=>{clearInterval(autoH);autoH=0;if(on){ai=0;autoH=setInterval(nextA
 let lock=null;const wake=async on=>{try{if(on){if(!lock||lock.released)lock=await navigator.wakeLock?.request('screen')}else{await lock?.release();lock=null}}catch{}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&sleeve)wake(true)});
 
-/* ---------- Tisch kippen: Neigung des Handys lässt alles rutschen ---------- */
-let zero=null;
-const feel=e=>{if(e.gamma==null)return;zero=zero||[e.gamma,e.beta];const f=v=>Math.abs(v)<5?0:Math.max(-1.6,Math.min(1.6,(v-Math.sign(v)*5)/14));lean=[f(e.gamma-zero[0]),f(e.beta-zero[1])];if(lean[0]||lean[1])kick()};
-const canTilt='DeviceOrientationEvent'in window&&matchMedia('(pointer:coarse)').matches;let tiltOn=false;
-const tilt=async()=>{
-  if(tiltOn){removeEventListener('deviceorientation',feel);lean=zero=null;tiltOn=false;paint();return}
-  try{if(DeviceOrientationEvent.requestPermission&&await DeviceOrientationEvent.requestPermission()!=='granted')throw 0;addEventListener('deviceorientation',feel);tiltOn=true;go(1)}catch{err='Bewegung nicht erlaubt'}paint();
-};
-$('stop').onclick=$('down').onclick=down;$('left').onclick=()=>go(view-1);$('right').onclick=()=>go(view+1);
+/* ---------- Knöpfe ---------- */
+$('stop').onclick=$('down').onclick=down;$('pack').onclick=()=>{if(sleeve&&!loading)inside().length?spill():tidy()};$('left').onclick=()=>go(view-1);$('right').onclick=()=>go(view+1);
 $('act').onclick=()=>{const o=items.find(i=>i.up);if(o)tapOn(o,W)};
 T.addEventListener('pointerdown',()=>{if(autoH){auto(false);mode()}},true);
 let ow=innerWidth;addEventListener('resize',()=>{if(innerWidth===ow&&document.activeElement===$('q'))return;ow=innerWidth;const w=W,q=H,s=S;size();for(const o of items){o.x*=W/w;o.y*=H/q;dims(o,o.w*S/s,o.h*S/s);if(o.up)settle(o,true);else if(o.to)Object.assign(o.to,{x:o.to.x*W/w,y:o.to.y*H/q});draw(o)}kick();reprint()});
